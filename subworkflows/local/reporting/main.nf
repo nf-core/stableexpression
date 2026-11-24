@@ -53,7 +53,7 @@ workflow REPORTING {
                         .map { gene_id -> gene_id.trim() }
                         .filter { gene_id -> gene_id != "" }
                         .unique()
-                        .toSortedList { file1, file2 -> file1.name <=> file2.name }
+                        .toSortedList()
 
     ch_custom_content_multiqc_config_template = channel.fromPath(
                                                     "${projectDir}/assets/multiqc_config.custom_content.template.yaml",
