@@ -13,7 +13,7 @@ process DASH_APP {
     path dash_app_files
 
     output:
-    path("app/"), emit: app
+    path("dash_app/"), emit: app
     tuple val("${task.process}"), val('python'),                  eval("python3 --version | sed 's/Python //'"),                                                   topic: versions
     tuple val("${task.process}"), val('dash'),                    eval('python3 -c "import dash; print(dash.__version__)"'),                                       topic: versions
     tuple val("${task.process}"), val('dash-extensions'),         eval('python3 -c "import dash_extensions; print(dash_extensions.__version__)"'),                 topic: versions
@@ -30,20 +30,21 @@ process DASH_APP {
     export POLARS_MAX_THREADS=${task.cpus}
     export OMP_NUM_THREADS=${task.cpus}
 
-    mkdir -p app/data
-    echo "Copying Dash app files in app folder"
-    cp -r ${dash_app_files}/* app/
-    cp environment.yml app/
+    mkdir -p dash_app/data
+    echo "Copying Dash app files in dash_app folder"
+    cp -r ${dash_app_files}/* dash_app/
 
     echo "Copying data in dash_app folder"
-    cp ${all_counts} ${all_genes_summary} app/data
+    cp ${all_counts} ${all_genes_summary} dash_app/data
 
     # trying to launch the app
     # if the resulting exit code is not 124 (exit code of timeout) then there is an error
-    cd app
+    cd dash_app
     echo "Testing app launch"
     # timeout makes app exit after 10 seconds with exitcode 124
     timeout 5 python -B app.py || exit_code=\$?; [ "\$exit_code" -eq 124 ]
+    rm -rf file_system_backend
+
     echo "App launch test finished"
     """
 

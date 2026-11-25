@@ -1,6 +1,7 @@
 import plotly.graph_objects as go
 from dash_extensions.enrich import Input, Output, Serverside, State, callback, ctx
 from src.utils.data_management import DataManager
+from src.utils.style import SCHEME_TO_LAYOUT_TEMPLATE
 
 data_manager = DataManager()
 
@@ -26,13 +27,12 @@ def register_callbacks():
         Input("gene-dropdown", "value"),
         Input("gene-stats-table", "selectedRows"),
         State("gene-counts", "data"),
-        # prevent_initial_call=True,
     )
     def update_gene_stored_data(
         selected_genes: list[str],
         table_selected_rows: list[dict],
         stored_data: dict,
-    ) -> dict:
+    ) -> tuple:
         if ctx.triggered_id == "gene-stats-table":
             # updating selected genes
             if table_selected_rows is not None:
@@ -44,6 +44,9 @@ def register_callbacks():
             # or ctx.triggered_id == "gene-dropdown":
             # taking the dropdown values as reference (since there is persistence on it)
             table_selected_rows = get_selected_rows(selected_genes)
+
+        if stored_data is None:
+            stored_data = {}
 
         # deleting stored data for genes not anymore in the selected list
         for stored_gene in list(
@@ -64,15 +67,15 @@ def register_callbacks():
         return Serverside(stored_data), selected_genes, table_selected_rows
 
     @callback(
-        Output("gene-graph", "figure"),
+        Output("gene-graph", "figure", allow_duplicate=True),
         Output("gene-graph", "style"),
         Input("gene-counts", "data"),
         Input("gene-graph-jitter", "value"),
         Input("gene-graph-pointpos", "value"),
         Input("gene-graph-boxmean", "value"),
         Input("gene-graph-display-points", "value"),
+        Input("color-scheme-toggle", "computedColorScheme"),
         State("gene-graph", "style"),
-        # prevent_initial_call=True,
     )
     def update_gene_graph(
         gene_stored_data: dict,
@@ -80,8 +83,9 @@ def register_callbacks():
         pointpos: float,
         boxmean: str | bool,
         point_display_mode: str,
+        color_scheme: str,
         graph_style: dict,
-    ):
+    ) -> tuple:
         if not gene_stored_data:
             graph_style["display"] = "none"
             return {}, graph_style
@@ -106,6 +110,11 @@ def register_callbacks():
                 ),
             )
 
-        fig.update_layout(xaxis=dict(range=[0, 1]), yaxis=dict(ticklabelstandoff=10))
+        fig.update_layout(
+            template=SCHEME_TO_LAYOUT_TEMPLATE[color_scheme],
+            yaxis={
+                "ticklabelstandoff": 10,
+            },
+        )
 
         return fig, graph_style

@@ -3,6 +3,7 @@ import plotly.graph_objects as go
 from dash_extensions.enrich import Input, Output, Serverside, State, callback
 from scipy.stats import gaussian_kde
 from src.utils.data_management import DataManager
+from src.utils.style import SCHEME_TO_LAYOUT_TEMPLATE
 
 data_manager = DataManager()
 
@@ -19,12 +20,14 @@ def register_callbacks():
         Output("sample-counts", "data"),
         Input("sample-dropdown", "value"),
         State("sample-counts", "data"),
-        # prevent_initial_call=True,
     )
     def update_stored_data(
         sample_dropdown_values: list[str],
         stored_sample_counts: dict,
     ):
+        if stored_sample_counts is None:
+            stored_sample_counts = {}
+
         updated_stored_sample_counts = dict(stored_sample_counts)  # deep copy
 
         # deleting stored data for samples not anymore in the selected list
@@ -46,7 +49,7 @@ def register_callbacks():
         return Serverside(updated_stored_sample_counts)
 
     @callback(
-        Output("sample-graph", "figure"),
+        Output("sample-graph", "figure", allow_duplicate=True),
         Output("sample-graph", "style"),
         Output("boxplot_customisation_accordion_control", "disabled"),
         Input("sample-counts", "data"),
@@ -55,8 +58,8 @@ def register_callbacks():
         Input("sample-graph-pointpos", "value"),
         Input("sample-graph-boxmean", "value"),
         Input("sample-graph-display-points", "value"),
+        Input("color-scheme-toggle", "computedColorScheme"),
         State("sample-graph", "style"),
-        # prevent_initial_call=True,
     )
     def update_sample_graph(
         sample_counts: dict,
@@ -65,11 +68,12 @@ def register_callbacks():
         pointpos: float,
         boxmean: str | bool,
         point_display_mode: str,
+        color_scheme: str,
         graph_style: dict,
     ):
         if not sample_counts:
             graph_style["display"] = "none"
-            return {}, graph_style, True, True, True
+            return {}, graph_style, True
 
         graph_style["display"] = "block"
 
@@ -105,13 +109,15 @@ def register_callbacks():
                     ),
                 )
                 # update the layout to remove y-axis labels
-                fig.update_layout(yaxis=dict(showticklabels=False))
+                fig.update_layout(yaxis={"showticklabels": False})
 
                 boxplot_customisation_ac_disabled = False
 
         fig.update_layout(
-            xaxis=dict(range=[0, 1]),
-            yaxis=dict(ticklabelstandoff=10),
+            template=SCHEME_TO_LAYOUT_TEMPLATE[color_scheme],
+            yaxis={
+                "ticklabelstandoff": 10,
+            },
         )
 
         return (

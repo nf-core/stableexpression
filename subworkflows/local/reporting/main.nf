@@ -84,12 +84,12 @@ workflow REPORTING {
             ch_sorted_normalised_counts.map { files -> [ [ platform: 'all'], files ] }
         )
 
-        //ch_dash_app_folder = channel.fromPath("${projectDir}/assets/dash_app", checkIfExists: true)
-        ch_dash_app_folder = channel.empty()
+        ch_dash_app_folder = channel.fromPath("${projectDir}/assets/dash_app", checkIfExists: true)
+
         DASH_APP(
             MERGE_COUNTS.out.counts.map { _meta, file -> file }.collect(),
             ch_all_genes_summary.collect(),
-            ch_dash_app_folder
+            ch_dash_app_folder.collect()
         )
         ch_dash_app        = DASH_APP.out.app
     }

@@ -4,6 +4,6 @@
   transform: translateX(-50%);
 }
 
-.mantine-Drawer-root {
-  width: 0.1em !important;
+.mantine-Slider-root {
+  width: 100%;
 }

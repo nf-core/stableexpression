@@ -1,6 +1,6 @@
 import dash_mantine_components as dmc
 from dash_iconify import DashIconify
-from src.components import graphs, tables
+from src.components import core, tables
 from src.utils import style
 
 gene_icon = DashIconify(icon="material-symbols:genetics", width=20)
@@ -25,7 +25,7 @@ tabs = dmc.Tabs(
                     className="samples-tabitem",
                     leftSection=sample_icon,
                     value="samples",
-                    color="red",
+                    color="blue",
                     style=style.HEADER_TABLIST_ITEM,
                 ),
                 dmc.TabsTab(
@@ -40,14 +40,14 @@ tabs = dmc.Tabs(
         ),
         dmc.TabsPanel(
             children=[
-                graphs.gene_graph,
+                core.gene_card,
             ],
             style=style.TABS_PANEL,
             value="genes",
         ),
         dmc.TabsPanel(
             children=[
-                graphs.sample_graph,
+                core.sample_card,
             ],
             style=style.TABS_PANEL,
             value="samples",
@@ -70,23 +70,22 @@ tabs = dmc.Tabs(
     style=style.TAB,
 )
 
-settings_button = dmc.Button(
-    "Select data / options",
-    id="settings-button",
-    className="settings-button",
-    color="teal",
-    style=style.SETTINGS_BUTTON,
+light_dark_toggle = dmc.ColorSchemeToggle(
+    lightIcon=DashIconify(icon="radix-icons:sun", width=30),
+    darkIcon=DashIconify(icon="radix-icons:moon", width=30),
+    color="yellow",
+    size="xl",
+    m="xl",
+    id="color-scheme-toggle",
 )
 
 header = dmc.Grid(
     children=[
-        dmc.GridCol(tabs, span=10),
-        dmc.GridCol(
-            settings_button,
-            span=2,
-            style={"textAlign": "right", "marginTop": "20px"},
-        ),
+        dmc.GridCol(tabs, span=44),
+        dmc.GridCol(light_dark_toggle, span=1),
     ],
-    style={"marginRight": "20px"},
+    #style={"marginRight": "20px"},
+    columns=48,
+    grow=True,
     # gutter="xl",
 )

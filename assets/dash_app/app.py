@@ -1,3 +1,5 @@
+import dash
+import logging
 import socket
 
 import dash_mantine_components as dmc
@@ -7,21 +9,22 @@ from dash_extensions.enrich import (
     TriggerTransform,
     html,
 )
-from dash_extensions.logging import NotificationsLogHandler
-from src.callbacks import common, genes, samples
-from src.components import right_sidebar, stores, tooltips, top
+from src.callbacks import genes, samples
+from src.components import stores, tooltips, top
 from src.utils import config, style
 
 DEBUG = True
 
 # -------------------- SETUP LOGGING --------------------
 
-log_handler = NotificationsLogHandler()
-logger = log_handler.setup_logger(__name__)
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+# -------------------- SETTING REACT VERSION --------------------
+
+dash._dash_renderer._set_react_version("19.2.4")
 
 # -------------------- APP --------------------
-# init the application
-logger.info("Creating app")
 
 app = DashProxy(
     __name__,
@@ -35,6 +38,8 @@ app = DashProxy(
 
 # -------------------- LAYOUT --------------------
 
+dmc.add_figure_templates()
+
 
 def serve_layout() -> dmc.MantineProvider:
     """Return the layout of the app."""
@@ -43,11 +48,9 @@ def serve_layout() -> dmc.MantineProvider:
             html.Div(
                 [
                     top.header,
-                    right_sidebar.drawer,
                     *stores.stores_to_load,
                     *tooltips.tooltips_to_load,
-                ]
-                + log_handler.embed(),
+                ],
                 id="layout",
                 style=style.LAYOUT,
             ),
@@ -59,7 +62,6 @@ app.layout = serve_layout
 
 # -------------------- IMPORTING CALLBACKS --------------------
 
-common.register_callbacks()
 genes.register_callbacks()
 samples.register_callbacks()
 
@@ -79,7 +81,7 @@ if __name__ == "__main__":
     # setting prune_errors to False avoids error message pruning
     # in order to get original tracebacks
     # (very useful for debugging)
-    prune_errors = False if DEBUG else True
+    prune_errors = not DEBUG
     app.run(
         debug=DEBUG,
         host=config.HOST,
