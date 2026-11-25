@@ -142,7 +142,7 @@ workflow NORMALISATION {
         SEPARATE_COUNTS( ch_counts_with_design )
 
         ch_separated_datasets = SEPARATE_COUNTS.out.counts
-                                    .map { meta, file -> [ [ dataset: file.baseName, platform: meta.platform ], file ] }
+                                    .map { meta, file -> [ [ id: file.baseName, platform: meta.platform ], file ] }
 
         // ------------------------------------------------------------------------------------
         // QUANTILE NORMALISATION

@@ -12,7 +12,7 @@ nextflow_process {
             process {
                 """
                 input[0] = [
-                    [ dataset: "test" ],
+                    [ id: "test" ],
                     file('$projectDir/tests/test_data/modules/normalisation/base/counts.csv')
                 ]
                 input[1] = file('$projectDir/tests/test_data/modules/normalisation/base/gene_lengths.csv')
@@ -36,7 +36,7 @@ nextflow_process {
             process {
                 """
                 input[0] = [
-                    [ dataset: "test"],
+                    [ id: "test"],
                     file('$projectDir/tests/test_data/modules/normalisation/many_zeros/counts.csv')
                 ]
                 input[1] = file('$projectDir/tests/test_data/modules/normalisation/many_zeros/gene_lengths.csv')
@@ -60,7 +60,7 @@ nextflow_process {
             process {
                 """
                 input[0] = [
-                    [ dataset: "test" ],
+                    [ id: "test" ],
                     file('$projectDir/tests/test_data/modules/normalisation/one_group/counts.csv')
                 ]
                 input[1] = file('$projectDir/tests/test_data/modules/normalisation/one_group/gene_lengths.csv')
@@ -84,7 +84,7 @@ nextflow_process {
             process {
                 """
                 input[0] = [
-                    [ dataset: "test" ],
+                    [ id: "test" ],
                     file('$projectDir/tests/test_data/modules/normalisation/base/counts.tsv')
                 ]
                 input[1] = file('$projectDir/tests/test_data/modules/normalisation/base/gene_lengths.csv')
@@ -108,7 +108,7 @@ nextflow_process {
             process {
                 """
                 input[0] = [
-                    [ dataset: "accession" ],
+                    [ id: "accession" ],
                     file('$projectDir/tests/test_data/modules/normalisation/base/pseudocounts.csv')
                 ]
                 input[1] = file('$projectDir/tests/test_data/modules/normalisation/base/gene_lengths.csv')

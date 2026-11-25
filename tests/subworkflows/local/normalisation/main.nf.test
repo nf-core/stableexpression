@@ -19,7 +19,7 @@ nextflow_workflow {
                         [
                             normalised: false,
                             design: file( '$projectDir/tests/test_data/workflows/sampled/solanum_tuberosum/rnaseq.raw.design.csv', checkIfExists: true ),
-                            dataset: "rnaseq_raw",
+                            id: "rnaseq_raw",
                             platform: "rnaseq"
                         ],
                         file( '$projectDir/tests/test_data/workflows/sampled/solanum_tuberosum/rnaseq.raw.csv', checkIfExists: true )
@@ -59,7 +59,7 @@ nextflow_workflow {
                         [
                             normalised: false,
                             design: file( '$projectDir/tests/test_data/workflows/sampled/solanum_tuberosum/rnaseq.raw.design.csv', checkIfExists: true ),
-                            dataset: "rnaseq_raw",
+                            id: "rnaseq_raw",
                             platform: "rnaseq"
                         ],
                         file( '$projectDir/tests/test_data/workflows/sampled/solanum_tuberosum/rnaseq.raw.parquet', checkIfExists: true )
@@ -68,7 +68,7 @@ nextflow_workflow {
                         [
                             normalised: true,
                             design: file( '$projectDir/tests/test_data/workflows/sampled/solanum_tuberosum/microarray.normalised.design.csv', checkIfExists: true ),
-                            dataset: "microarray_normalised",
+                            id: "microarray_normalised",
                             platform: "microarray"
                         ],
                         file( '$projectDir/tests/test_data/workflows/sampled/solanum_tuberosum/microarray.normalised.parquet', checkIfExists: true )
@@ -108,7 +108,7 @@ nextflow_workflow {
                         [
                             normalised: true,
                             design: file( '$projectDir/tests/test_data/workflows/sampled/solanum_tuberosum/microarray.normalised.design.csv', checkIfExists: true ),
-                            dataset: "microarray_normalised",
+                            id: "microarray_normalised",
                             platform: "microarray"
                         ],
                         file( '$projectDir/tests/test_data/workflows/sampled/solanum_tuberosum/microarray.normalised.parquet', checkIfExists: true )

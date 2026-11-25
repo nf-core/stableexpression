@@ -2,7 +2,7 @@ process FILTER_SAMPLES {
 
     label 'process_single_cpu'
 
-    tag "${meta.dataset}"
+    tag "${meta.id}"
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
@@ -16,9 +16,9 @@ process FILTER_SAMPLES {
     output:
     tuple val(meta), path("*.filtered.parquet"), optional: true,                                                emit: counts
     path("ratio_null_values_per_sample.csv"),                                                                   emit: ratio_nulls_per_sample
-    tuple val(meta.dataset), path("ratio_null_values.csv"),                                                     topic: ratio_nulls
-    tuple val(meta.dataset), path("ratio_zeros.csv"),                                                           topic: ratio_zeros
-    tuple val(meta.dataset), env("NB_KEPT_SAMPLES"), env("NB_REJECTED_SAMPLES"),                                topic: mqc_missing_values_filter_stats
+    tuple val(meta.id), path("ratio_null_values.csv"),                                                     topic: ratio_nulls
+    tuple val(meta.id), path("ratio_zeros.csv"),                                                           topic: ratio_zeros
+    tuple val(meta.id), env("NB_KEPT_SAMPLES"), env("NB_REJECTED_SAMPLES"),                                topic: mqc_missing_values_filter_stats
     tuple val("${task.process}"), val('python'), eval("python3 --version | sed 's/Python //'"),                 topic: versions
     tuple val("${task.process}"), val('polars'), eval('python3 -c "import polars; print(polars.__version__)"'), topic: versions
 

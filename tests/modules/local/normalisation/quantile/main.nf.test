@@ -11,7 +11,7 @@ nextflow_process {
             process {
                 """
                 input[0] = [
-                    [dataset: 'test'],
+                    [id: 'test'],
                     file( '$projectDir/tests/test_data/modules/quantile_normalisation/count.raw.cpm.csv', checkIfExists: true)
                 ]
                 """

@@ -12,7 +12,7 @@ nextflow_process {
                 """
                 input[0] = channel.of(
                     [
-                        [ dataset: "test" ],
+                        [ id: "test" ],
                         file("$projectDir/tests/test_data/modules/idmapping/base/counts.ensembl_ids.csv", checkIfExists: true)
                     ]
                 )
@@ -38,7 +38,7 @@ nextflow_process {
                 """
                 input[0] = channel.of(
                     [
-                        [ dataset: "test" ],
+                        [ id: "test" ],
                         file("$projectDir/tests/test_data/modules/idmapping/base/counts.ensembl_ids.csv", checkIfExists: true)
                     ]
                 )
@@ -66,7 +66,7 @@ nextflow_process {
                 """
                 input[0] = channel.of(
                     [
-                        [ dataset: "test" ],
+                        [ id: "test" ],
                         file("$projectDir/tests/test_data/modules/idmapping/tsv/counts.ensembl_ids.tsv", checkIfExists: true)
                     ]
                 )

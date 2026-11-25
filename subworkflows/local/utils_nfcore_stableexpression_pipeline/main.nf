@@ -239,7 +239,7 @@ def parseInputDatasets(samplesheet) {
             .map {
                 item ->
                     def (meta, count_file) = item
-                    def new_meta = meta + [dataset: count_file.getBaseName()]
+                    def new_meta = meta + [id: count_file.getBaseName()]
                     [new_meta, count_file]
             }
 }
@@ -390,7 +390,7 @@ def addDatasetIdToMetadata( ch_files ) {
     return ch_files
             .map {
                 file ->
-                    def meta = [ dataset: file.getSimpleName() ]
+                    def meta = [ id: file.getSimpleName() ]
                     [meta, file]
             }
 }
@@ -496,7 +496,7 @@ def mergeDesign(ch_datasets, output_dir, filename) {
                         def design_content = meta.design.splitCsv( header: true )
                         // if there is no batch, it is custom data
                         design_content.collect { row ->
-                            row.batch = row.batch ?: "custom_${meta.dataset}"
+                            row.batch = row.batch ?: "custom_${meta.id}"
                             return row
                         }
                 }
@@ -520,5 +520,5 @@ def mergeDesign(ch_datasets, output_dir, filename) {
 def getOutputFolder(meta, subfolder) {
     def normalised_status = meta.normalised ? "normalised" : "raw"
     def subfoldername = subfolder ? "${subfolder}/" : ""
-    return "individual_datasets/${meta.platform}/${normalised_status}/${meta.dataset}/${subfoldername}"
+    return "individual_datasets/${meta.platform}/${normalised_status}/${meta.id}/${subfoldername}"
 }
