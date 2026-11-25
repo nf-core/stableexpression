@@ -88,8 +88,6 @@ workflow REPORTING {
             ch_all_genes_summary.collect()
         )
         ch_dash_app        = DASH_APP.out.app
-        ch_versions        = ch_versions.mix ( DASH_APP.out.versions )
-
     }
 
     // ------------------------------------------------------------------------------------
