@@ -71,7 +71,7 @@ def parse_table(file: Path) -> pl.DataFrame:
         # parsing header manually
         if ext == ".csv":
             sep = ","
-        elif ext == "\t":
+        elif ext == ".tsv":
             sep = "\t"
         else:  # .dat
             sep = detect_separator(file, candidates=[",", ";", "\t", "|", ":"])

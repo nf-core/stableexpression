@@ -21,6 +21,9 @@ OUTFILE_SUFFIX = ".tpm_log2.parquet"
 WARNING_REASON_FILE = "warning_reason.txt"
 FAILURE_REASON_FILE = "failure_reason.txt"
 
+# setting the tolerance of distance to 1e6
+TOLERANCE = 1e2
+
 
 #####################################################
 #####################################################
@@ -76,11 +79,8 @@ def is_tpm(df: pl.DataFrame) -> bool:
     """Check if the data are TPM (sum to 1e6 per sample)."""
     sample_sums_df = df.select(pl.exclude(config.GENE_ID_COLNAME).sum())
     # a small error is possible, and we assume that if the sum is close to 1e6, it is TPM
-    # setting the tolerance to 100
-    is_tpm_col_df = sample_sums_df.select((pl.all() - 1e6).abs() < 1e2)
-    return is_tpm_col_df.select(
-        pl.any_horizontal(pl.all()),
-    ).item()  # Allow for floating-point precision
+    is_tpm_col_df = sample_sums_df.select((pl.all() - 1e6).abs() < TOLERANCE)
+    return is_tpm_col_df.select(pl.all_horizontal(pl.all())).item()
 
 
 def compute_tpm_from_rpkm(rpkm_df: pl.DataFrame) -> pl.DataFrame:
