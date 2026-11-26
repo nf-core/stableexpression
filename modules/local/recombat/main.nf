@@ -5,6 +5,15 @@ process RECOMBAT {
     label 'process_high'
     label 'process_long'
 
+    errorStrategy {
+        if (task.exitStatus == 100) {
+            log.warn("All samples in the ${meta.platform} dataset were orphan. No sample left after filtering.")
+            'ignore'
+        } else {
+            'terminate'
+        }
+    }
+
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
         'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/dc/dc13b3c613c00dffcab7f37bd14d796e657673b9072def0db1eb3d99f906d6ae/data':

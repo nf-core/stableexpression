@@ -5,14 +5,14 @@ nextflow_process {
     process "QUANTILE_NORMALISATION"
     tag "quant_norm"
 
-    test("Uniform target distribution") {
+    test("Should not fail") {
 
         when {
             process {
                 """
                 input[0] = [
                     [id: 'test'],
-                    file( '$projectDir/tests/test_data/modules/quantile_normalisation/count.raw.cpm.csv', checkIfExists: true)
+                    file( '$projectDir/tests/test_data/modules/batch_effect_correction/two_batches.parquet', checkIfExists: true)
                 ]
                 """
             }

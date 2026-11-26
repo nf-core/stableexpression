@@ -1,13 +1,13 @@
 {
-    "Uniform target distribution": {
+    "Should not fail": {
         "content": [
             {
                 "0": [
                     [
                         {
-                            "dataset": "test"
+                            "id": "test"
                         },
-                        "count.raw.cpm.quant_norm.parquet:md5,f3234a9f680271996f806b7f0f34a11c"
+                        "two_batches.quant_norm.parquet:md5,c8d17d47c27cb425225df71a1691f910"
                     ]
                 ],
                 "1": [
@@ -34,17 +34,17 @@
                 "counts": [
                     [
                         {
-                            "dataset": "test"
+                            "id": "test"
                         },
-                        "count.raw.cpm.quant_norm.parquet:md5,f3234a9f680271996f806b7f0f34a11c"
+                        "two_batches.quant_norm.parquet:md5,c8d17d47c27cb425225df71a1691f910"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-06-26T09:14:05.680159066",
+        "timestamp": "2026-11-26T16:20:35.005257459",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.4"
+            "nextflow": "26.10.7"
         }
     }
 }

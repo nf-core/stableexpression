@@ -7,6 +7,7 @@
 import argparse
 import logging
 import os
+import sys
 from pathlib import Path
 
 import config
@@ -125,11 +126,15 @@ def main():
     df, nb_orphans = remove_orphan_samples(df, design_df)
     logger.info(f"Removed {nb_orphans} samples that were unique in their batch")
 
+    samples = [col for col in df.columns if col != config.GENE_ID_COLNAME]
+    if not samples:
+        logger.error("No samples left after removing orphan samples")
+        sys.exit(100)
+
     # ----------------------------------------------------
     # align the design on the matrix columns (same order, same samples)
     # ----------------------------------------------------
 
-    samples = [col for col in df.columns if col != config.GENE_ID_COLNAME]
     design_df = pl.DataFrame({"sample": samples}).join(design_df, on="sample", how="left")
 
     unrelated_samples_df = design_df.filter(pl.col("batch").is_null())

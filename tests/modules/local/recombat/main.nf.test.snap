@@ -1,0 +1,98 @@
+{
+    "Only an orphan sample": {
+        "content": [
+            {
+                "0": [
+                    
+                ],
+                "1": [
+                    
+                ],
+                "2": [
+                    
+                ],
+                "3": [
+                    
+                ],
+                "4": [
+                    
+                ],
+                "counts": [
+                    
+                ],
+                "nb_excluded_orphan_samples": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T16:30:23.550780003",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    },
+    "Two batches - one orphan sample": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "null.corrected.parquet:md5,239f118e87443386b8a054cb7d69a94e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "1"
+                    ]
+                ],
+                "2": [
+                    [
+                        "RECOMBAT",
+                        "python",
+                        "3.14.7"
+                    ]
+                ],
+                "3": [
+                    [
+                        "RECOMBAT",
+                        "polars",
+                        "1.44.2"
+                    ]
+                ],
+                "4": [
+                    [
+                        "RECOMBAT",
+                        "scikit-learn",
+                        "1.9.1"
+                    ]
+                ],
+                "counts": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "null.corrected.parquet:md5,239f118e87443386b8a054cb7d69a94e"
+                    ]
+                ],
+                "nb_excluded_orphan_samples": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T16:22:45.737310592",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    }
+}
