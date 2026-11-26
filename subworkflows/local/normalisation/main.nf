@@ -26,6 +26,7 @@ workflow NORMALISATION {
     gff_file
     gff_url
     gene_length_file
+    recombat_config
     outdir
 
     main:
@@ -113,7 +114,14 @@ workflow NORMALISATION {
         // first, counts are merged together, platform pre platform
         // then, reCombat is applied on the merged dataframe
 
-        RECOMBAT( ch_counts_with_design )
+        ch_recombat_config = recombat_config ?
+            file(recombat_config, checkIfExists: true) :
+            file("$projectDir/assets/recombat/config.json", checkIfExists: true)
+
+        RECOMBAT(
+            ch_counts_with_design,
+            ch_recombat_config
+        )
 
         ch_corrected_counts = RECOMBAT.out.counts
 

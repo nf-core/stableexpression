@@ -55,10 +55,7 @@ workflow REPORTING {
                         .unique()
                         .toSortedList()
 
-    ch_custom_content_multiqc_config_template = channel.fromPath(
-                                                    "${projectDir}/assets/multiqc_config.custom_content.template.yaml",
-                                                    checkIfExists: true
-                                                )
+    ch_custom_content_multiqc_config_template = file("${projectDir}/assets/multiqc_config.custom_content.template.yaml", checkIfExists: true)
 
     AGGREGATE_RESULTS (
         ch_sorted_normalised_counts, // as many files as platforms
@@ -66,7 +63,7 @@ workflow REPORTING {
         ch_target_gene_list,
         ch_whole_gene_metadata.collect().ifEmpty([]), // 1 file - handle case where there are no mappings
         ch_whole_gene_id_mapping.collect().ifEmpty([]), // 1 file - handle case where there are no mappings
-        ch_custom_content_multiqc_config_template.collect() // 1 file
+        ch_custom_content_multiqc_config_template
     )
 
     ch_all_genes_summary                   = AGGREGATE_RESULTS.out.all_genes_summary
@@ -84,12 +81,12 @@ workflow REPORTING {
             ch_sorted_normalised_counts.map { files -> [ [ platform: 'all'], files ] }
         )
 
-        ch_dash_app_folder = channel.fromPath("${projectDir}/assets/dash_app", checkIfExists: true)
+        ch_dash_app_folder = file("${projectDir}/assets/dash_app", type: 'dir', checkIfExists: true)
 
         DASH_APP(
             MERGE_COUNTS.out.counts.map { _meta, file -> file }.collect(),
             ch_all_genes_summary.collect(),
-            ch_dash_app_folder.collect()
+            ch_dash_app_folder
         )
         ch_dash_app        = DASH_APP.out.app
     }

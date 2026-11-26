@@ -21,6 +21,7 @@ process RECOMBAT {
 
     input:
     tuple val(meta), path(count_file), path(design_file)
+    path recombat_config
 
     output:
     tuple val(meta), path('*.corrected.parquet'),                                                                       emit: counts
@@ -30,11 +31,14 @@ process RECOMBAT {
     tuple val("${task.process}"), val('scikit-learn'), eval('python3 -c "import sklearn; print(sklearn.__version__)"'), topic: versions
 
     script:
+    def args = task.ext.args ?: ''
     def prefix = "${meta.platform}"
     """
-    correct_batch_effects_with_recombat.py \\
+    run_recombat.py \\
         --counts $count_file \\
         --design $design_file \\
+        --config $recombat_config \\
+        --clip-negative-values \\
         --threads ${task.cpus} \\
         --out ${prefix}.corrected.parquet
 
