@@ -4,13 +4,13 @@ process DASH_APP {
 
     conda "${moduleDir}/app/environment.yml"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/fc/fc4abd76b9424d5f5397a6c97e8ed8c2e3a5a454773595204ceb55b39057d812/data':
-        'community.wave.seqera.io/library/dash-ag-grid_dash-extensions_dash-iconify_dash-mantine-components_pruned:be6021fe1944629c' }"
+        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/04/047ba975648565feb5ab46fe01b9c2ca0377921cc1674ae65450da398203e640/data':
+        'community.wave.seqera.io/library/python_pandas_polars_pyarrow_pruned:9b8e0230c5a7236a' }"
 
     input:
     path all_counts
     path all_genes_summary
-    path dash_app_files
+    path dash_app_files, name: 'app'
 
     output:
     path("dash_app/"), emit: app
@@ -37,7 +37,7 @@ process DASH_APP {
     echo "Copying data in dash_app folder"
     cp ${all_counts} ${all_genes_summary} dash_app/data
 
-    # trying to launch the app
+    # testing if we can launch the app
     # if the resulting exit code is not 124 (exit code of timeout) then there is an error
     cd dash_app
     echo "Testing app launch"
@@ -50,7 +50,7 @@ process DASH_APP {
 
     stub:
     """
-    mkdir app/
+    mkdir dash_app/
     """
 
 }

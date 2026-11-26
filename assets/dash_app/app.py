@@ -6,7 +6,7 @@ import dash_mantine_components as dmc
 from dash_extensions.enrich import (
     DashProxy,
     ServersideOutputTransform,
-    TriggerTransform,
+    BlockingCallbackTransform,
     html,
 )
 from src.callbacks import genes, samples
@@ -33,7 +33,7 @@ app = DashProxy(
     suppress_callback_exceptions=(not DEBUG),
     update_title=config.UPDATE_TITLE,
     external_stylesheets=[dmc.styles.ALL],
-    transforms=[TriggerTransform(), ServersideOutputTransform()],
+    transforms=[ServersideOutputTransform(), BlockingCallbackTransform(timeout=1)],
 )
 
 # -------------------- LAYOUT --------------------
@@ -62,8 +62,8 @@ app.layout = serve_layout
 
 # -------------------- IMPORTING CALLBACKS --------------------
 
-genes.register_callbacks()
-samples.register_callbacks()
+genes.register_callbacks(app)
+samples.register_callbacks(app)
 
 # -------------------- LAUNCH SERVER --------------------
 

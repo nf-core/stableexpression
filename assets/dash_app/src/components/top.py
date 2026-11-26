@@ -70,22 +70,28 @@ tabs = dmc.Tabs(
     style=style.TAB,
 )
 
-light_dark_toggle = dmc.ColorSchemeToggle(
-    lightIcon=DashIconify(icon="radix-icons:sun", width=30),
-    darkIcon=DashIconify(icon="radix-icons:moon", width=30),
-    color="yellow",
-    size="xl",
-    m="xl",
-    id="color-scheme-toggle",
+light_dark_toggle = dmc.Tooltip(
+    label="Switch light / dark mode",
+    position="bottom",
+    offset=-20,
+    color="black",
+    children=[
+        dmc.ColorSchemeToggle(
+            lightIcon=DashIconify(icon="radix-icons:sun", width=30),
+            darkIcon=DashIconify(icon="radix-icons:moon", width=30),
+            color="yellow",
+            size="xl",
+            m="xl",
+            id="color-scheme-toggle",
+        ),
+    ]
 )
 
 header = dmc.Grid(
     children=[
-        dmc.GridCol(tabs, span=44),
-        dmc.GridCol(light_dark_toggle, span=1),
+        dmc.GridCol(tabs, span=43),
+        dmc.GridCol(light_dark_toggle, span=1, style={"marginTop": "-8px"}),
     ],
-    #style={"marginRight": "20px"},
     columns=48,
     grow=True,
-    # gutter="xl",
 )

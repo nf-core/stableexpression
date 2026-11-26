@@ -10,7 +10,7 @@ dependencies:
   - conda-forge::pyarrow==26.0.1
   - conda-forge::scipy==1.18.1
   - conda-forge::dash==4.5.1
-  - conda-forge::dash-mantine-components==2.8.1
+  - conda-forge::dash-mantine-components==3.0.0
   - conda-forge::dash-extensions==2.0.6
   - conda-forge::dash-iconify==0.1.2
   - conda-forge::dash-ag-grid==35.3.0

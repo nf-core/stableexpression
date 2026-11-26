@@ -15,8 +15,9 @@ data_manager = DataManager()
 ##############################################
 
 
-def register_callbacks():
-    @callback(
+def register_callbacks(app):
+
+    @app.callback(
         Output("sample-counts", "data"),
         Input("sample-dropdown", "value"),
         State("sample-counts", "data"),
@@ -48,7 +49,7 @@ def register_callbacks():
 
         return Serverside(updated_stored_sample_counts)
 
-    @callback(
+    @app.callback(
         Output("sample-graph", "figure", allow_duplicate=True),
         Output("sample-graph", "style"),
         Output("boxplot_customisation_accordion_control", "disabled"),

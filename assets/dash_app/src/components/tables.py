@@ -12,10 +12,10 @@ def get_header_name(col: str) -> str:
     """Get the header name for a column."""
     return (
         col
-        .replace("_", " ")
         .capitalize()
-        .replace(".rnaseq", " [RNA-seq]")
-        .replace(".microarray", " [Microarray]")
+        .replace("_rnaseq", " [RNA-seq]")
+        .replace("_microarray", " [Microarray]")
+        .replace("_", " ")
     )
 
 column_defs = [
@@ -26,11 +26,10 @@ column_defs = [
 all_genes_stats_table = dag.AgGrid(
     rowData=row_data,
     columnDefs=column_defs,
-    # columnSizeOptions=dict(skipHeader=False),
-    # columnSize="autoSizetoFit",
+    columnSizeOptions={"skipHeader": False},
+    columnSize="autoSize",
     defaultColDef={
         "filter": True,
-        "resizable": True,
         "editable": False,
         "sortable": True,
     },
@@ -40,12 +39,7 @@ all_genes_stats_table = dag.AgGrid(
         "enableCellTextSelection": True,
         "ensureDomOrder": True,
         "animateRows": False,
-        "rowSelection": {
-            "mode": "multiRow",
-            "selectAll": "currentPage", # to avoid having all genes at once in the graphs
-        },
-        "headerCheckboxSelection": True,
-        "getRowId": "params.data.gene_id",
+        "suppressColumnVirtualisation": True,
         "theme": {
             "function": (
                 "themeQuartz.withParams({"
@@ -58,10 +52,6 @@ all_genes_stats_table = dag.AgGrid(
             ),
         },
     },
-    # selectedRows=default_selected_rows,
     style=style.AG_GRID,
-    # persistence=True,
-    # persistence_type="session",
-    # persisted_props=["selectedRows"],
     id="gene-stats-table",
 )

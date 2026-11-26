@@ -24,8 +24,14 @@ class DataManager:
     def get_all_genes_stat_data(self) -> pl.DataFrame:
         file = f"{config.DATA_FOLDER}/{config.ALL_GENES_STAT_FILENAME}"
         stat_df = pl.read_csv(file)
-        cols_to_select = ["rank"] + [
-            col for col in stat_df.columns if col not in ["rank", "is_candidate"]
+        # renaming columns to avoid display issue in the tablr
+        renamed_cols = {col: col.replace(".", "_") for col in stat_df.columns}
+        stat_df = stat_df.rename(renamed_cols)
+        # replace "section_*" by the section number
+        stat_df = stat_df.with_columns(pl.col(config.SECTION_COLNAME).str.replace("section_", "").cast(pl.Int8))
+        # select columns of interest
+        cols_to_select = ["rank", "section"] + [
+            col for col in stat_df.columns if col not in ["rank", "section", "is_candidate"]
         ]
         return stat_df.select(cols_to_select)
 

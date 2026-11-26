@@ -13,41 +13,14 @@ data_manager = DataManager()
 ##############################################
 
 
-def get_selected_rows(selected_genes: list[str]) -> list[dict]:
-    return data_manager.all_genes_stat_df.filter(
-        data_manager.all_genes_stat_df["gene_id"].is_in(selected_genes),
-    ).to_dicts()
+def register_callbacks(app):
 
-
-
-
-
-def register_callbacks():
-    @callback(
+    @app.callback(
         Output("gene-counts", "data"),
-        Output("gene-dropdown", "value"),
-        Output("gene-stats-table", "selectedRows"),
         Input("gene-dropdown", "value"),
-        Input("gene-stats-table", "selectedRows"),
         State("gene-counts", "data"),
     )
-    def update_gene_stored_data(
-        selected_genes: list[str],
-        table_selected_rows: list[dict],
-        stored_data: dict,
-    ) -> tuple:
-        if ctx.triggered_id == "gene-stats-table":
-            # updating selected genes
-            if table_selected_rows is not None:
-                selected_genes = [row["gene_id"] for row in table_selected_rows]
-            else:
-                selected_genes = []
-        else:
-            # ctx.triggered_id is None (callback triggered at app launch / refresh)
-            # or ctx.triggered_id == "gene-dropdown":
-            # taking the dropdown values as reference (since there is persistence on it)
-            table_selected_rows = get_selected_rows(selected_genes)
-
+    def update_gene_stored_data(selected_genes: list[str], stored_data: dict) -> tuple:
         if stored_data is None:
             stored_data = {}
 
@@ -66,13 +39,11 @@ def register_callbacks():
                     "counts": gene_data.to_list(),
                     "samples": gene_data.index.to_list(),
                 }
-        print(stored_data)
-        print(selected_genes)
-        print(table_selected_rows)
-        return Serverside(stored_data), selected_genes, table_selected_rows
+
+        return Serverside(stored_data)
 
 
-    @callback(
+    @app.callback(
         Output("gene-graph", "figure", allow_duplicate=True),
         Output("gene-graph", "style"),
         Input("gene-counts", "data"),
