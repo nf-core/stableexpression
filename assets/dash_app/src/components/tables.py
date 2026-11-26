@@ -40,31 +40,20 @@ all_genes_stats_table = dag.AgGrid(
         "enableCellTextSelection": True,
         "ensureDomOrder": True,
         "animateRows": False,
-        "rowSelection": {"mode": "multiRow"},
-        "headerCheckboxSelection": False,
+        "rowSelection": {
+            "mode": "multiRow",
+            "selectAll": "currentPage", # to avoid having all genes at once in the graphs
+        },
+        "headerCheckboxSelection": True,
         "getRowId": "params.data.gene_id",
         "theme": {
             "function": (
                 "themeQuartz.withParams({"
-                "backgroundColor: 'var(--bs-body-bg)', "
-                "foregroundColor: 'var(--bs-body-color)', "
-                "accentColor: 'var(--bs-primary)', "
-                "borderColor: 'rgba(173,181,189, 0.40)', "
-                "rowHoverColor: 'rgba(var(--bs-primary-rgb), 0.1)', "
-                "columnHoverColor: 'rgba(var(--bs-primary-rgb), 0.1)', "
-                "fontFamily: 'var(--bs-font-family)', "
-                "headerFontWeight: 'bold', "
-                "headerBackgroundColor: 'rgba(173,181,189, 0.20)', "
-                "selectedRowBackgroundColor: 'rgba(var(--bs-primary-rgb), 0.3)', "
-                "inputFocusBorder: 'rgba(var(--bs-primary-rgb), 0.4)', "
-                "rangeSelectionBackgroundColor: 'rgba(var(--bs-primary-rgb), 0.2)', "
-                "columnBorder: 'rgba(173,181,189, 0.20)', "
-                "oddRowBackgroundColor: 'rgba(173,181,189, 0.05)', "
-                "chromeBackgroundColor: 'var(--bs-body-bg)', "
-                "invalidColor: 'var(--bs-form-invalid-color)', "
-                "checkboxCheckedShapeColor: 'var(--bs-body-bg)', "
-                "checkboxUncheckedBorderColor: 'var(--bs-body-color)', "
-                "tooltipBackgroundColor: 'var(--bs-body-bg)'"
+                "backgroundColor: 'var(--mantine-color-body)', "
+                "foregroundColor: 'var(--mantine-color-text)', "
+                "accentColor: 'var(--mantine-primary-color-filled)', "
+                "fontFamily: 'var(--mantine-font-family)', "
+                "headerFontWeight: 'bold'"
                 "})"
             ),
         },

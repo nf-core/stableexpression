@@ -19,6 +19,9 @@ def get_selected_rows(selected_genes: list[str]) -> list[dict]:
     ).to_dicts()
 
 
+
+
+
 def register_callbacks():
     @callback(
         Output("gene-counts", "data"),
@@ -63,8 +66,11 @@ def register_callbacks():
                     "counts": gene_data.to_list(),
                     "samples": gene_data.index.to_list(),
                 }
-
+        print(stored_data)
+        print(selected_genes)
+        print(table_selected_rows)
         return Serverside(stored_data), selected_genes, table_selected_rows
+
 
     @callback(
         Output("gene-graph", "figure", allow_duplicate=True),
@@ -90,7 +96,7 @@ def register_callbacks():
             graph_style["display"] = "none"
             return {}, graph_style
 
-        graph_style["display"] = "block"
+        graph_style["display"] = "block"# selectedRows=de
 
         fig = go.Figure()
 
