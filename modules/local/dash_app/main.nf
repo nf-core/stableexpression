@@ -2,7 +2,7 @@ process DASH_APP {
 
     label 'process_high'
 
-    conda "${moduleDir}/app/environment.yml"
+    conda "${projectDir}/assets/dash_app/environment.yml"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
         'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/04/047ba975648565feb5ab46fe01b9c2ca0377921cc1674ae65450da398203e640/data':
         'community.wave.seqera.io/library/python_pandas_polars_pyarrow_pruned:9b8e0230c5a7236a' }"
