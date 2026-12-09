@@ -33,13 +33,14 @@ workflow STABILITY_SCORING {
         ch_platform_counts.join( ch_non_imputed_counts ),
         ch_ratio_nulls_per_sample_file.collect()
     )
-    ch_stats = COMPUTE_GENE_STATISTICS.out.stats
+    ch_stats      = COMPUTE_GENE_STATISTICS.out.stats
+    ch_nb_samples = COMPUTE_GENE_STATISTICS.out.nb_samples
 
     // -----------------------------------------------------------------
     // COMPUTE NUMBER OF SAMPLES IN EACH PLATFORM (FOR THE COMPUTATION OF THE WEIGHTED AVERAGE IN THE GLOBAL SCORE)
     // -----------------------------------------------------------------
 
-    ch_nb_samples_per_platform_file = channel.topic('nb_samples')
+    ch_nb_samples_per_platform_file = ch_nb_samples
                                         .map { platform, nb_samples -> [ platform: platform, nb_samples: nb_samples] }
                                         .collectFile(
                                             name: 'nb_samples_per_platform.csv',

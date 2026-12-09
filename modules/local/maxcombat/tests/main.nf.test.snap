@@ -39,36 +39,14 @@
                         {
                             "id": "test"
                         },
-                        "null.corrected.parquet:md5,239f118e87443386b8a054cb7d69a94e"
+                        "test.corrected.parquet:md5,23450daa75ba576faf964ad8265f536e"
                     ]
                 ],
                 "1": [
                     [
-                        {
-                            "id": "test"
-                        },
-                        "1"
-                    ]
-                ],
-                "2": [
-                    [
-                        "RECOMBAT",
-                        "python",
-                        "3.14.7"
-                    ]
-                ],
-                "3": [
-                    [
-                        "RECOMBAT",
-                        "polars",
-                        "1.44.2"
-                    ]
-                ],
-                "4": [
-                    [
-                        "RECOMBAT",
-                        "scikit-learn",
-                        "1.9.1"
+                        "MAXCOMBAT",
+                        "maxcombat",
+                        "0.2.5"
                     ]
                 ],
                 "counts": [
@@ -76,20 +54,19 @@
                         {
                             "id": "test"
                         },
-                        "null.corrected.parquet:md5,239f118e87443386b8a054cb7d69a94e"
+                        "test.corrected.parquet:md5,23450daa75ba576faf964ad8265f536e"
                     ]
                 ],
-                "nb_excluded_orphan_samples": [
+                "versions_maxcombat": [
                     [
-                        {
-                            "id": "test"
-                        },
-                        "1"
+                        "MAXCOMBAT",
+                        "maxcombat",
+                        "0.2.5"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-26T16:22:45.737310592",
+        "timestamp": "2026-12-02T12:22:26.780991325",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"

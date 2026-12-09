@@ -14,8 +14,8 @@ process COMPUTE_GENE_STATISTICS {
     path ratio_nulls_per_samples
 
     output:
-    tuple val(meta), path('*.stats_all_genes.parquet'),   emit: stats
-    tuple val("${meta.platform}"), env('NB_SAMPLES'), topic: nb_samples
+    tuple val(meta), path('*.stats_all_genes.parquet'), emit: stats
+    tuple val("${meta.platform}"), env('NB_SAMPLES'),   emit: nb_samples
     tuple val("${task.process}"), val('python'), eval("python3 --version | sed 's/Python //'"),                 topic: versions
     tuple val("${task.process}"), val('polars'), eval('python3 -c "import polars; print(polars.__version__)"'), topic: versions
 

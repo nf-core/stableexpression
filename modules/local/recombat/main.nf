@@ -21,7 +21,7 @@ process RECOMBAT {
 
     input:
     tuple val(meta), path(count_file), path(design_file)
-    path recombat_config
+    path maxcombat_config
 
     output:
     tuple val(meta), path('*.corrected.parquet'),                                                                       emit: counts
@@ -37,7 +37,7 @@ process RECOMBAT {
     run_recombat.py \\
         --counts $count_file \\
         --design $design_file \\
-        --config $recombat_config \\
+        --config $maxcombat_config \\
         --clip-negative-values \\
         --threads ${task.cpus} \\
         --out ${prefix}.corrected.parquet

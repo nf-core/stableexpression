@@ -133,7 +133,7 @@ workflow STABLEEXPRESSION {
             params.gff,
             params.gff_url,
             params.gene_length,
-            params.recombat_config,
+            params.maxcombat_config,
             params.outdir
         )
 
