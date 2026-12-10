@@ -5,7 +5,7 @@
                 "0": [
                     [
                         {
-                            "dataset": "E_MTAB_8187_rnaseq",
+                            "id": "E_MTAB_8187_rnaseq",
                             "design": "E_MTAB_8187_rnaseq.design.csv:md5,fbd18d011d7d855452e5a30a303afcbf",
                             "normalised": false,
                             "platform": "rnaseq"
@@ -16,7 +16,7 @@
                 "datasets": [
                     [
                         {
-                            "dataset": "E_MTAB_8187_rnaseq",
+                            "id": "E_MTAB_8187_rnaseq",
                             "design": "E_MTAB_8187_rnaseq.design.csv:md5,fbd18d011d7d855452e5a30a303afcbf",
                             "normalised": false,
                             "platform": "rnaseq"
@@ -26,10 +26,10 @@
                 ]
             }
         ],
-        "timestamp": "2025-12-16T15:18:21.726044151",
+        "timestamp": "2026-12-09T23:23:31.011150975",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.2"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
         }
     },
     "Beta vulgaris - Eatlas + GEO - all accessions": {
@@ -38,7 +38,7 @@
                 "0": [
                     [
                         {
-                            "dataset": "E_MTAB_8187_rnaseq",
+                            "id": "E_MTAB_8187_rnaseq",
                             "design": "E_MTAB_8187_rnaseq.design.csv:md5,fbd18d011d7d855452e5a30a303afcbf",
                             "normalised": false,
                             "platform": "rnaseq"
@@ -47,7 +47,7 @@
                     ],
                     [
                         {
-                            "dataset": "GSE55951_GPL18429",
+                            "id": "GSE55951_GPL18429",
                             "design": "GSE55951_GPL18429.microarray.normalised.design.csv:md5,f4872dff0edbe441d1600ffe2b67a25d",
                             "normalised": true,
                             "platform": "microarray"
@@ -58,7 +58,7 @@
                 "datasets": [
                     [
                         {
-                            "dataset": "E_MTAB_8187_rnaseq",
+                            "id": "E_MTAB_8187_rnaseq",
                             "design": "E_MTAB_8187_rnaseq.design.csv:md5,fbd18d011d7d855452e5a30a303afcbf",
                             "normalised": false,
                             "platform": "rnaseq"
@@ -67,7 +67,7 @@
                     ],
                     [
                         {
-                            "dataset": "GSE55951_GPL18429",
+                            "id": "GSE55951_GPL18429",
                             "design": "GSE55951_GPL18429.microarray.normalised.design.csv:md5,f4872dff0edbe441d1600ffe2b67a25d",
                             "normalised": true,
                             "platform": "microarray"
@@ -77,10 +77,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-02T09:39:38.588449753",
+        "timestamp": "2026-12-09T23:23:12.04747641",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.7"
         }
     }
 }

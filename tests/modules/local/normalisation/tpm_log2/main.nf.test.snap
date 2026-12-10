@@ -5,7 +5,7 @@
                 "0": [
                     [
                         {
-                            "dataset": "accession"
+                            "id": "accession"
                         },
                         "pseudocounts.tpm_log2.parquet:md5,9f4a27c2dad2e583baaf58c33ca48a63"
                     ]
@@ -33,17 +33,17 @@
                 "counts": [
                     [
                         {
-                            "dataset": "accession"
+                            "id": "accession"
                         },
                         "pseudocounts.tpm_log2.parquet:md5,9f4a27c2dad2e583baaf58c33ca48a63"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-10-01T11:53:27.816796293",
+        "timestamp": "2026-12-10T08:31:47.667322777",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "TPM - TSV file": {

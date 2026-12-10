@@ -17,7 +17,7 @@ nextflow_process {
             process {
                 """
                 input[0] = "beta_vulgaris"
-                input[1] = file( '$projectDir/tests/test_data/modules/geo/exclude_one_geo_accession.txt', checkIfExists: true )
+                input[1] = file( '$projectDir/../test-datasets/test_data/modules/geo/exclude_one_geo_accession.txt', checkIfExists: true )
                 """
             }
         }

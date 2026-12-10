@@ -3,6 +3,7 @@ nextflow_process {
     name "Test Process NORMALISATION_TPM_LOG2"
     script "modules/local/normalisation/tpm_log2/main.nf"
     process "NORMALISATION_TPM_LOG2"
+    tag "tpm_log2"
 
 
     test("CSV") {
@@ -13,7 +14,7 @@ nextflow_process {
                 """
                 input[0] = [
                     [ id: "accession" ],
-                    file('$projectDir/tests/test_data/modules/normalisation/base/pseudocounts.csv')
+                    file('$projectDir/../test-datasets/test_data/modules/normalisation/base/pseudocounts.csv')
                 ]
                 """
             }
@@ -36,7 +37,7 @@ nextflow_process {
                 """
                 input[0] = [
                     [ id: "test" ],
-                    file('$projectDir/tests/test_data/modules/normalisation/base/tpm.tsv')
+                    file('$projectDir/../test-datasets/test_data/modules/normalisation/base/tpm.tsv')
                 ]
                 """
             }

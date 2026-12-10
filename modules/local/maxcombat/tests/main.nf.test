@@ -11,8 +11,8 @@ nextflow_process {
                 """
                 input[0] = [
                     [id: 'test'],
-                    file( '$projectDir/../test-datasets/test_data/modules/maxcombat/two_batches.parquet', checkIfExists: true),
-                    file( '$projectDir/../test-datasets/test_data/modules/maxcombat/design.csv', checkIfExists: true)
+                    file( '$projectDir/../test-datasets/test_data/modules/batch_effect_correction/two_batches.parquet', checkIfExists: true),
+                    file( '$projectDir/../test-datasets/test_data/modules/batch_effect_correction/design.csv', checkIfExists: true)
                 ]
                 input[1] = file( '$projectDir/assets/maxcombat/config.json', checkIfExists: true)
                 """
@@ -33,8 +33,8 @@ nextflow_process {
                 """
                 input[0] = [
                     [id: 'test'],
-                    file( '$projectDir/../test-datasets/test_data/modules/maxcombat/orphan_sample.parquet', checkIfExists: true),
-                    file( '$projectDir/../test-datasets/test_data/modules/maxcombat/design.csv', checkIfExists: true)
+                    file( '$projectDir/../test-datasets/test_data/modules/batch_effect_correction/orphan_sample.parquet', checkIfExists: true),
+                    file( '$projectDir/../test-datasets/test_data/modules/batch_effect_correction/design.csv', checkIfExists: true)
                 ]
                 input[1] = file( '$projectDir/assets/maxcombat/config.json', checkIfExists: true)
                 """

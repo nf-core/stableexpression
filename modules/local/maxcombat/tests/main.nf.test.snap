@@ -1,36 +1,4 @@
 {
-    "Only an orphan sample": {
-        "content": [
-            {
-                "0": [
-                    
-                ],
-                "1": [
-                    
-                ],
-                "2": [
-                    
-                ],
-                "3": [
-                    
-                ],
-                "4": [
-                    
-                ],
-                "counts": [
-                    
-                ],
-                "nb_excluded_orphan_samples": [
-                    
-                ]
-            }
-        ],
-        "timestamp": "2026-11-26T16:30:23.550780003",
-        "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
-        }
-    },
     "Two batches - one orphan sample": {
         "content": [
             {
@@ -39,14 +7,14 @@
                         {
                             "id": "test"
                         },
-                        "test.corrected.parquet:md5,23450daa75ba576faf964ad8265f536e"
+                        "test.corrected.parquet:md5,7e32f8c1482d07c8335b9754ea743a6d"
                     ]
                 ],
                 "1": [
                     [
                         "MAXCOMBAT",
                         "maxcombat",
-                        "0.2.5"
+                        "0.2.6"
                     ]
                 ],
                 "counts": [
@@ -54,19 +22,19 @@
                         {
                             "id": "test"
                         },
-                        "test.corrected.parquet:md5,23450daa75ba576faf964ad8265f536e"
+                        "test.corrected.parquet:md5,7e32f8c1482d07c8335b9754ea743a6d"
                     ]
                 ],
                 "versions_maxcombat": [
                     [
                         "MAXCOMBAT",
                         "maxcombat",
-                        "0.2.5"
+                        "0.2.6"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-02T12:22:26.780991325",
+        "timestamp": "2026-12-10T08:56:58.128054422",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"

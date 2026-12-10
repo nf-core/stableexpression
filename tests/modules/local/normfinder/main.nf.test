@@ -12,8 +12,8 @@ nextflow_process {
                 """
                 input[0] = [
                     [section: "section_1"],
-                    file( '$projectDir/tests/test_data/modules/normfinder/very_small_cq/all_counts.normalised.parquet', checkIfExists: true),
-                    file( '$projectDir/tests/test_data/modules/normfinder/very_small_cq/design.csv', checkIfExists: true)
+                    file( '$projectDir/../test-datasets/test_data/modules/normfinder/very_small_cq/all_counts.normalised.parquet', checkIfExists: true),
+                    file( '$projectDir/../test-datasets/test_data/modules/normfinder/very_small_cq/design.csv', checkIfExists: true)
                 ]
                 """
             }
@@ -33,8 +33,8 @@ nextflow_process {
                 """
                 input[0] = [
                     [section: "section_1"],
-                    file( '$projectDir/tests/test_data/modules/normfinder/small_normalised/all_counts.normalised.parquet', checkIfExists: true),
-                    file( '$projectDir/tests/test_data/modules/normfinder/small_normalised/design.csv', checkIfExists: true)
+                    file( '$projectDir/../test-datasets/test_data/modules/normfinder/small_normalised/all_counts.normalised.parquet', checkIfExists: true),
+                    file( '$projectDir/../test-datasets/test_data/modules/normfinder/small_normalised/design.csv', checkIfExists: true)
                 ]
                 """
             }

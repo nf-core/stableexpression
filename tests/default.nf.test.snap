@@ -28,15 +28,15 @@
                     "python": "3.13.7"
                 },
                 "DASH_APP": {
-                    "dash": "3.3.0",
-                    "dash-ag-grid": "32.3.2",
-                    "dash-extensions": "2.0.4",
-                    "dash-mantine-components": "2.4.0",
-                    "pandas": "2.3.3",
-                    "polars": "1.39.2",
-                    "pyarrow": "23.0.1",
-                    "python": "3.14.3",
-                    "scipy": "1.17.1"
+                    "dash": "4.5.1",
+                    "dash-ag-grid": "35.3.0",
+                    "dash-extensions": "2.0.6",
+                    "dash-mantine-components": "3.0.0",
+                    "pandas": "3.1.1",
+                    "polars": "2.1.0",
+                    "pyarrow": "26.0.1",
+                    "python": "3.14.10",
+                    "scipy": "1.18.1"
                 },
                 "DETECT_RARE_GENE_IDS": {
                     "polars": "1.39.2",
@@ -145,7 +145,7 @@
                     "python": "3.12.8"
                 },
                 "Workflow": {
-                    "nf-core/stableexpression": "v1.2.0"
+                    "nf-core/stableexpression": "v2.0.0"
                 }
             },
             [
@@ -199,16 +199,12 @@
                 "reporting/dash_app/environment.yml",
                 "reporting/dash_app/src",
                 "reporting/dash_app/src/callbacks",
-                "reporting/dash_app/src/callbacks/common.py",
                 "reporting/dash_app/src/callbacks/genes.py",
                 "reporting/dash_app/src/callbacks/samples.py",
                 "reporting/dash_app/src/components",
-                "reporting/dash_app/src/components/graphs.py",
+                "reporting/dash_app/src/components/core.py",
                 "reporting/dash_app/src/components/icons.py",
-                "reporting/dash_app/src/components/right_sidebar.py",
-                "reporting/dash_app/src/components/settings",
-                "reporting/dash_app/src/components/settings/genes.py",
-                "reporting/dash_app/src/components/settings/samples.py",
+                "reporting/dash_app/src/components/right_sidebars.py",
                 "reporting/dash_app/src/components/stores.py",
                 "reporting/dash_app/src/components/tables.py",
                 "reporting/dash_app/src/components/tooltips.py",
@@ -242,8 +238,8 @@
                 "E_MTAB_552_rnaseq.rnaseq.raw.counts.csv:md5,830f50b60b17b62f9ca2f6a163a2879f",
                 "E_MTAB_552_rnaseq.design.csv:md5,b81490696f638e90c1cf14236bb0c08c",
                 "all_genes_summary.csv:md5,3865da31fed74ad8f8df7b5346eca5eb",
-                "style.css:md5,e6ba182eaf06980dbda49920efbf6e64",
-                "environment.yml:md5,dd081780e1f98d34b13289d019f8bb5b",
+                "style.css:md5,f557b5dbb0b5f0560551cee200d5ad83",
+                "environment.yml:md5,09f80e467c0379aa79e03665c59ba779",
                 "id_mapping_stats.csv:md5,1f8a4c43b30d101abc02245809e2396d",
                 "missing_values_filter_stats.csv:md5,70d91c8a7e03ee89edc0d165996d6ccc",
                 "ratio_nulls.csv:md5,d573479b5249c7a6431800e2829281ea",
@@ -252,10 +248,10 @@
                 "skewness.csv:md5,74b1a511e3a0438a04c5c894260274d8"
             ]
         ],
-        "timestamp": "2026-11-17T08:23:45.815779564",
+        "timestamp": "2026-12-10T00:03:28.918255714",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.7"
         }
     },
     "-profile test_datasets_dsim": {
@@ -299,16 +295,12 @@
                 "reporting/dash_app/environment.yml",
                 "reporting/dash_app/src",
                 "reporting/dash_app/src/callbacks",
-                "reporting/dash_app/src/callbacks/common.py",
                 "reporting/dash_app/src/callbacks/genes.py",
                 "reporting/dash_app/src/callbacks/samples.py",
                 "reporting/dash_app/src/components",
-                "reporting/dash_app/src/components/graphs.py",
+                "reporting/dash_app/src/components/core.py",
                 "reporting/dash_app/src/components/icons.py",
-                "reporting/dash_app/src/components/right_sidebar.py",
-                "reporting/dash_app/src/components/settings",
-                "reporting/dash_app/src/components/settings/genes.py",
-                "reporting/dash_app/src/components/settings/samples.py",
+                "reporting/dash_app/src/components/right_sidebars.py",
                 "reporting/dash_app/src/components/stores.py",
                 "reporting/dash_app/src/components/tables.py",
                 "reporting/dash_app/src/components/tooltips.py",
@@ -332,8 +324,8 @@
                 "rnaseq.whole_design.csv:md5,dcca152e11ae0f05de6a1f37d8a8fa64",
                 "unique_gene_ids.txt:md5,bb650be83e0d3f50b54dcb24405d9cfa",
                 "all_genes_summary.csv:md5,c34e2cfb42f04f56b3cfcf9c952c4f82",
-                "style.css:md5,e6ba182eaf06980dbda49920efbf6e64",
-                "environment.yml:md5,dd081780e1f98d34b13289d019f8bb5b",
+                "style.css:md5,f557b5dbb0b5f0560551cee200d5ad83",
+                "environment.yml:md5,09f80e467c0379aa79e03665c59ba779",
                 "missing_values_filter_stats.csv:md5,116323a0cecd689b5db3610cce629531",
                 "ratio_nulls.csv:md5,98a31c9f237d9bb1e517bd99a3fee1e8",
                 "ratio_nulls_per_sample.csv:md5,7b67e050724f21ee7d1ee9eb22715bc2",
@@ -341,10 +333,10 @@
                 "skewness.csv:md5,ef335a74710692648c3d2ff604755afa"
             ]
         ],
-        "timestamp": "2026-11-12T07:25:50.723262209",
+        "timestamp": "2026-12-09T23:42:33.30211756",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.7"
         }
     },
     "-profile test_skip_id_mapping": {
@@ -422,7 +414,7 @@
                     "python": "3.14.3"
                 },
                 "Workflow": {
-                    "nf-core/stableexpression": "v1.2.0"
+                    "nf-core/stableexpression": "v2.0.0"
                 }
             },
             [
@@ -449,10 +441,10 @@
                 "id_mapping_stats.csv:md5,20bd1443c864cb013c97efc760465e9c"
             ]
         ],
-        "timestamp": "2026-11-02T13:21:32.860520733",
+        "timestamp": "2026-12-10T08:13:53.324240534",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.7"
         }
     },
     "-profile test": {
@@ -501,16 +493,12 @@
                 "reporting/dash_app/environment.yml",
                 "reporting/dash_app/src",
                 "reporting/dash_app/src/callbacks",
-                "reporting/dash_app/src/callbacks/common.py",
                 "reporting/dash_app/src/callbacks/genes.py",
                 "reporting/dash_app/src/callbacks/samples.py",
                 "reporting/dash_app/src/components",
-                "reporting/dash_app/src/components/graphs.py",
+                "reporting/dash_app/src/components/core.py",
                 "reporting/dash_app/src/components/icons.py",
-                "reporting/dash_app/src/components/right_sidebar.py",
-                "reporting/dash_app/src/components/settings",
-                "reporting/dash_app/src/components/settings/genes.py",
-                "reporting/dash_app/src/components/settings/samples.py",
+                "reporting/dash_app/src/components/right_sidebars.py",
                 "reporting/dash_app/src/components/stores.py",
                 "reporting/dash_app/src/components/tables.py",
                 "reporting/dash_app/src/components/tooltips.py",
@@ -540,8 +528,8 @@
                 "E_ENAD_3_rnaseq.rnaseq.raw.counts.csv:md5,856b851cb139c3ddef5883efe2d85cfe",
                 "E_ENAD_3_rnaseq.design.csv:md5,376b9275a5b04892372bdecd1e51738d",
                 "all_genes_summary.csv:md5,b5856082f52e66902c48df22b0e3a72b",
-                "style.css:md5,e6ba182eaf06980dbda49920efbf6e64",
-                "environment.yml:md5,dd081780e1f98d34b13289d019f8bb5b",
+                "style.css:md5,f557b5dbb0b5f0560551cee200d5ad83",
+                "environment.yml:md5,09f80e467c0379aa79e03665c59ba779",
                 "id_mapping_stats.csv:md5,574b7a35bd7fb4bb0122e5c7742d2b64",
                 "missing_values_filter_stats.csv:md5,a6fdf3c5250dc46a43f79a9ec5a1355d",
                 "ratio_nulls.csv:md5,f9d04a18f447dc5df3076cd3cebec755",
@@ -550,10 +538,10 @@
                 "skewness.csv:md5,f0a5eafba776c716373f026b9e8b9d6e"
             ]
         ],
-        "timestamp": "2026-11-11T23:42:28.577563989",
+        "timestamp": "2026-12-09T23:37:20.065628646",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.7"
         }
     },
     "-profile test_accessions_only": {
@@ -567,7 +555,7 @@
                     "sentence_transformers": "6.3.0"
                 },
                 "Workflow": {
-                    "nf-core/stableexpression": "v1.2.0"
+                    "nf-core/stableexpression": "v2.0.0"
                 }
             },
             [
@@ -586,10 +574,10 @@
                 "accessions.txt:md5,b63b86661ce5d73c1c95436ebaf146a1"
             ]
         ],
-        "timestamp": "2026-11-17T08:18:23.911404199",
+        "timestamp": "2026-12-09T23:51:03.304635672",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.7"
         }
     },
     "-profile test_one_accession_low_gene_count": {
@@ -621,15 +609,15 @@
                     "python": "3.13.7"
                 },
                 "DASH_APP": {
-                    "dash": "3.3.0",
-                    "dash-ag-grid": "32.3.2",
-                    "dash-extensions": "2.0.4",
-                    "dash-mantine-components": "2.4.0",
-                    "pandas": "2.3.3",
-                    "polars": "1.39.2",
-                    "pyarrow": "23.0.1",
-                    "python": "3.14.3",
-                    "scipy": "1.17.1"
+                    "dash": "4.5.1",
+                    "dash-ag-grid": "35.3.0",
+                    "dash-extensions": "2.0.6",
+                    "dash-mantine-components": "3.0.0",
+                    "pandas": "3.1.1",
+                    "polars": "2.1.0",
+                    "pyarrow": "26.0.1",
+                    "python": "3.14.10",
+                    "scipy": "1.18.1"
                 },
                 "DETECT_RARE_GENE_IDS": {
                     "polars": "1.39.2",
@@ -685,6 +673,9 @@
                     "polars": "1.39.2",
                     "python": "3.14.3"
                 },
+                "MAXCOMBAT": {
+                    "maxcombat": "0.2.6"
+                },
                 "MERGE_BY_PLATFORM": {
                     "polars": "1.39.2",
                     "python": "3.14.3"
@@ -704,11 +695,6 @@
                     "polars": "1.39.2",
                     "python": "3.14.3"
                 },
-                "RECOMBAT": {
-                    "polars": "1.44.2",
-                    "python": "3.14.7",
-                    "scikit-learn": "1.9.1"
-                },
                 "RPK": {
                     "polars": "1.39.2",
                     "python": "3.14.3"
@@ -718,7 +704,7 @@
                     "python": "3.12.8"
                 },
                 "Workflow": {
-                    "nf-core/stableexpression": "v1.2.0"
+                    "nf-core/stableexpression": "v2.0.0"
                 }
             },
             [
@@ -762,16 +748,12 @@
                 "reporting/dash_app/environment.yml",
                 "reporting/dash_app/src",
                 "reporting/dash_app/src/callbacks",
-                "reporting/dash_app/src/callbacks/common.py",
                 "reporting/dash_app/src/callbacks/genes.py",
                 "reporting/dash_app/src/callbacks/samples.py",
                 "reporting/dash_app/src/components",
-                "reporting/dash_app/src/components/graphs.py",
+                "reporting/dash_app/src/components/core.py",
                 "reporting/dash_app/src/components/icons.py",
-                "reporting/dash_app/src/components/right_sidebar.py",
-                "reporting/dash_app/src/components/settings",
-                "reporting/dash_app/src/components/settings/genes.py",
-                "reporting/dash_app/src/components/settings/samples.py",
+                "reporting/dash_app/src/components/right_sidebars.py",
                 "reporting/dash_app/src/components/stores.py",
                 "reporting/dash_app/src/components/tables.py",
                 "reporting/dash_app/src/components/tooltips.py",
@@ -800,8 +782,8 @@
                 "E_GEOD_51720_rnaseq.rnaseq.raw.counts.csv:md5,07cd448196fc2fea4663bd9705da2b98",
                 "E_GEOD_51720_rnaseq.design.csv:md5,80805afb29837b6fbb73a6aa6f3a461b",
                 "all_genes_summary.csv:md5,cfb43f6a0700ed989cf7bd1ca25460f0",
-                "style.css:md5,e6ba182eaf06980dbda49920efbf6e64",
-                "environment.yml:md5,dd081780e1f98d34b13289d019f8bb5b",
+                "style.css:md5,f557b5dbb0b5f0560551cee200d5ad83",
+                "environment.yml:md5,09f80e467c0379aa79e03665c59ba779",
                 "id_mapping_stats.csv:md5,cd17a5d4afa6b86a48adb03868d3073f",
                 "missing_values_filter_stats.csv:md5,766d888e41179e8a785f634b3b606bc9",
                 "ratio_nulls.csv:md5,67b35471efdac2de109f77e2488f1f75",
@@ -810,10 +792,10 @@
                 "skewness.csv:md5,60ebdc7a28be81b07f411ce480f851d7"
             ]
         ],
-        "timestamp": "2026-11-12T07:58:56.840626083",
+        "timestamp": "2026-12-09T23:56:40.583248719",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.7"
         }
     },
     "-profile test_download_only": {
@@ -828,7 +810,7 @@
                     "sentence_transformers": "6.3.0"
                 },
                 "Workflow": {
-                    "nf-core/stableexpression": "v1.2.0"
+                    "nf-core/stableexpression": "v2.0.0"
                 }
             },
             [
@@ -856,120 +838,25 @@
                 "E_MTAB_5309_rnaseq.design.csv:md5,2556c1fd31b15eda7e4bbe042c83cc39"
             ]
         ],
-        "timestamp": "2026-11-17T08:19:14.365019712",
+        "timestamp": "2026-12-09T23:52:49.738728405",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.7"
         }
     },
     "-profile test_all_public_data_and_minimal_custom_dataset": {
         "content": [
             [
-                "accessions",
-                "accessions/expression_atlas",
-                "accessions/expression_atlas/accessions.txt",
-                "accessions/geo",
-                "accessions/geo/accessions.txt",
-                "annotation",
-                "annotation/gene_transcript_lengths.csv",
-                "design",
-                "design/nb_samples_per_platform.csv",
-                "design/rnaseq.whole_design.csv",
-                "errors",
-                "geo",
-                "id_mapping",
-                "id_mapping/global_gene_id_mapping.csv",
-                "id_mapping/global_gene_metadata.csv",
-                "id_mapping/valid_gene_ids.txt",
-                "individual_datasets",
-                "individual_datasets/rnaseq",
-                "individual_datasets/rnaseq/raw",
-                "individual_datasets/rnaseq/raw/E_MTAB_8187_rnaseq",
-                "individual_datasets/rnaseq/raw/E_MTAB_8187_rnaseq/0.downloaded",
-                "individual_datasets/rnaseq/raw/E_MTAB_8187_rnaseq/0.downloaded/E_MTAB_8187_rnaseq.rnaseq.raw.counts.csv",
-                "individual_datasets/rnaseq/raw/E_MTAB_8187_rnaseq/1.id_filtered_renamed",
-                "individual_datasets/rnaseq/raw/E_MTAB_8187_rnaseq/1.id_filtered_renamed/E_MTAB_8187_rnaseq.rnaseq.raw.counts.cleaned.renamed.parquet",
-                "individual_datasets/rnaseq/raw/E_MTAB_8187_rnaseq/2.samples_filtered",
-                "individual_datasets/rnaseq/raw/E_MTAB_8187_rnaseq/2.samples_filtered/E_MTAB_8187_rnaseq.rnaseq.raw.counts.cleaned.renamed.filtered.parquet",
-                "individual_datasets/rnaseq/raw/E_MTAB_8187_rnaseq/3.normalised",
-                "individual_datasets/rnaseq/raw/E_MTAB_8187_rnaseq/3.normalised/E_MTAB_8187_rnaseq.rnaseq.raw.counts.cleaned.renamed.filtered.rpk.edger_log2.parquet",
-                "individual_datasets/rnaseq/raw/E_MTAB_8187_rnaseq/E_MTAB_8187_rnaseq.design.csv",
-                "individual_datasets/rnaseq/raw/beta_vulgaris.rnaseq.raw.counts",
-                "individual_datasets/rnaseq/raw/beta_vulgaris.rnaseq.raw.counts/1.id_filtered_renamed",
-                "individual_datasets/rnaseq/raw/beta_vulgaris.rnaseq.raw.counts/1.id_filtered_renamed/beta_vulgaris.rnaseq.raw.counts.cleaned.renamed.parquet",
-                "merged_data",
-                "merged_data/rnaseq.corrected.parquet",
-                "merged_data/rnaseq.imputed.parquet",
-                "pipeline_info",
-                "pipeline_info/nf_core_stableexpression_software_mqc_versions.yml",
-                "reporting",
-                "reporting/all_genes_summary.csv",
-                "reporting/dash_app",
-                "reporting/dash_app/app.py",
-                "reporting/dash_app/assets",
-                "reporting/dash_app/assets/style.css",
-                "reporting/dash_app/data",
-                "reporting/dash_app/data/all.merged.parquet",
-                "reporting/dash_app/data/all_genes_summary.csv",
-                "reporting/dash_app/environment.yml",
-                "reporting/dash_app/src",
-                "reporting/dash_app/src/callbacks",
-                "reporting/dash_app/src/callbacks/common.py",
-                "reporting/dash_app/src/callbacks/genes.py",
-                "reporting/dash_app/src/callbacks/samples.py",
-                "reporting/dash_app/src/components",
-                "reporting/dash_app/src/components/graphs.py",
-                "reporting/dash_app/src/components/icons.py",
-                "reporting/dash_app/src/components/right_sidebar.py",
-                "reporting/dash_app/src/components/settings",
-                "reporting/dash_app/src/components/settings/genes.py",
-                "reporting/dash_app/src/components/settings/samples.py",
-                "reporting/dash_app/src/components/stores.py",
-                "reporting/dash_app/src/components/tables.py",
-                "reporting/dash_app/src/components/tooltips.py",
-                "reporting/dash_app/src/components/top.py",
-                "reporting/dash_app/src/utils",
-                "reporting/dash_app/src/utils/config.py",
-                "reporting/dash_app/src/utils/data_management.py",
-                "reporting/dash_app/src/utils/style.py",
-                "reporting/multiqc_report.html",
-                "statistics",
-                "statistics/id_mapping_stats.csv",
-                "statistics/missing_values_filter_stats.csv",
-                "statistics/ratio_nulls.csv",
-                "statistics/ratio_nulls_per_sample.csv",
-                "statistics/ratio_zeros.csv",
-                "statistics/skewness.csv",
-                "warnings",
-                "warnings/geo_warning_reasons.csv"
+                "pipeline_info"
             ],
             [
-                "accessions.txt:md5,76e5e3af7c72eac7a1993a2bd75b4d1a",
-                "accessions.txt:md5,5e5555d739fe6cd92503ae40509ca8ef",
-                "gene_transcript_lengths.csv:md5,458c7dfd3598bdcbcb6ceb76ccba189f",
-                "nb_samples_per_platform.csv:md5,03cb600896a9524f41ecb805d7c7dceb",
-                "rnaseq.whole_design.csv:md5,fbd18d011d7d855452e5a30a303afcbf",
-                "global_gene_id_mapping.csv:md5,7eecbd2d88adaf5f213f238a72d28b99",
-                "global_gene_metadata.csv:md5,cc8d4afdbaf03cd39a4e10f2a9040b7e",
-                "valid_gene_ids.txt:md5,60a0406c1d56424cfc394c438de50c99",
-                "E_MTAB_8187_rnaseq.rnaseq.raw.counts.csv:md5,fe221fd94f66df7120b0590091e14eb1",
-                "E_MTAB_8187_rnaseq.design.csv:md5,fbd18d011d7d855452e5a30a303afcbf",
-                "all_genes_summary.csv:md5,29d3a89735fa849fbe61b353732574a0",
-                "style.css:md5,e6ba182eaf06980dbda49920efbf6e64",
-                "environment.yml:md5,dd081780e1f98d34b13289d019f8bb5b",
-                "id_mapping_stats.csv:md5,dc2d9d7f34e570411c8cf5885b447719",
-                "missing_values_filter_stats.csv:md5,7db5e238928f520d761bd4792334304b",
-                "ratio_nulls.csv:md5,62625b0e4f7f36a59dfe077a4c709a94",
-                "ratio_nulls_per_sample.csv:md5,be115e6d6c5ed7b7206891ebaa0f7a67",
-                "ratio_zeros.csv:md5,96bbe4bd2d4c29ab5701588132af9684",
-                "skewness.csv:md5,d5e7be1d063115c4489618ad711ddd73",
-                "geo_warning_reasons.csv:md5,2fff12b013a0a94d3f4d5c9149bf6437"
+                
             ]
         ],
-        "timestamp": "2026-11-17T08:17:37.742910531",
+        "timestamp": "2026-12-09T23:49:17.085763957",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.7"
         }
     },
     "-profile test_two_platforms": {
@@ -1001,15 +888,15 @@
                     "python": "3.13.7"
                 },
                 "DASH_APP": {
-                    "dash": "3.3.0",
-                    "dash-ag-grid": "32.3.2",
-                    "dash-extensions": "2.0.4",
-                    "dash-mantine-components": "2.4.0",
-                    "pandas": "2.3.3",
-                    "polars": "1.39.2",
-                    "pyarrow": "23.0.1",
-                    "python": "3.14.3",
-                    "scipy": "1.17.1"
+                    "dash": "4.5.1",
+                    "dash-ag-grid": "35.3.0",
+                    "dash-extensions": "2.0.6",
+                    "dash-mantine-components": "3.0.0",
+                    "pandas": "3.1.1",
+                    "polars": "2.1.0",
+                    "pyarrow": "26.0.1",
+                    "python": "3.14.10",
+                    "scipy": "1.18.1"
                 },
                 "DETECT_RARE_GENE_IDS": {
                     "polars": "1.39.2",
@@ -1065,6 +952,9 @@
                     "polars": "1.39.2",
                     "python": "3.14.3"
                 },
+                "MAXCOMBAT": {
+                    "maxcombat": "0.2.6"
+                },
                 "MERGE_BY_PLATFORM": {
                     "polars": "1.39.2",
                     "python": "3.14.3"
@@ -1084,11 +974,6 @@
                     "polars": "1.39.2",
                     "python": "3.14.3"
                 },
-                "RECOMBAT": {
-                    "polars": "1.44.2",
-                    "python": "3.14.7",
-                    "scikit-learn": "1.9.1"
-                },
                 "RPK": {
                     "polars": "1.39.2",
                     "python": "3.14.3"
@@ -1098,7 +983,7 @@
                     "python": "3.12.8"
                 },
                 "Workflow": {
-                    "nf-core/stableexpression": "v1.2.0"
+                    "nf-core/stableexpression": "v2.0.0"
                 }
             },
             [
@@ -1173,16 +1058,12 @@
                 "reporting/dash_app/environment.yml",
                 "reporting/dash_app/src",
                 "reporting/dash_app/src/callbacks",
-                "reporting/dash_app/src/callbacks/common.py",
                 "reporting/dash_app/src/callbacks/genes.py",
                 "reporting/dash_app/src/callbacks/samples.py",
                 "reporting/dash_app/src/components",
-                "reporting/dash_app/src/components/graphs.py",
+                "reporting/dash_app/src/components/core.py",
                 "reporting/dash_app/src/components/icons.py",
-                "reporting/dash_app/src/components/right_sidebar.py",
-                "reporting/dash_app/src/components/settings",
-                "reporting/dash_app/src/components/settings/genes.py",
-                "reporting/dash_app/src/components/settings/samples.py",
+                "reporting/dash_app/src/components/right_sidebars.py",
                 "reporting/dash_app/src/components/stores.py",
                 "reporting/dash_app/src/components/tables.py",
                 "reporting/dash_app/src/components/tooltips.py",
@@ -1217,9 +1098,9 @@
                 "E_GEOD_34655_rnaseq.design.csv:md5,67e793cbd23c47e7fc3c0d8c286cf37a",
                 "E_GEOD_58856_rnaseq.rnaseq.raw.counts.csv:md5,dc117ced86a5d5db1195c3e9ff335283",
                 "E_GEOD_58856_rnaseq.design.csv:md5,f2284fc23bc0773a85dce99a297298e2",
-                "all_genes_summary.csv:md5,d1f0c92824ec48f53345d38807f6e97f",
-                "style.css:md5,e6ba182eaf06980dbda49920efbf6e64",
-                "environment.yml:md5,dd081780e1f98d34b13289d019f8bb5b",
+                "all_genes_summary.csv:md5,ce83c5cd4178fa15741ffe9a032746ac",
+                "style.css:md5,f557b5dbb0b5f0560551cee200d5ad83",
+                "environment.yml:md5,09f80e467c0379aa79e03665c59ba779",
                 "id_mapping_stats.csv:md5,46ee871d1726ed7d5861eac21f38fdaf",
                 "missing_values_filter_stats.csv:md5,9571f48d4f0982eef70a0d5b286f19ec",
                 "ratio_nulls.csv:md5,6dda9f0cc44bc0e192daa9c1d1441dee",
@@ -1228,10 +1109,10 @@
                 "skewness.csv:md5,eabb41efffbf916775a0138314aea461"
             ]
         ],
-        "timestamp": "2026-11-19T15:01:21.077550871",
+        "timestamp": "2026-12-10T08:47:42.847353665",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.7"
         }
     },
     "-profile test_dataset_mus_musculus": {
@@ -1263,15 +1144,15 @@
                     "python": "3.13.7"
                 },
                 "DASH_APP": {
-                    "dash": "3.3.0",
-                    "dash-ag-grid": "32.3.2",
-                    "dash-extensions": "2.0.4",
-                    "dash-mantine-components": "2.4.0",
-                    "pandas": "2.3.3",
-                    "polars": "1.39.2",
-                    "pyarrow": "23.0.1",
-                    "python": "3.14.3",
-                    "scipy": "1.17.1"
+                    "dash": "4.5.1",
+                    "dash-ag-grid": "35.3.0",
+                    "dash-extensions": "2.0.6",
+                    "dash-mantine-components": "3.0.0",
+                    "pandas": "3.1.1",
+                    "polars": "2.1.0",
+                    "pyarrow": "26.0.1",
+                    "python": "3.14.10",
+                    "scipy": "1.18.1"
                 },
                 "DETECT_RARE_GENE_IDS": {
                     "polars": "1.39.2",
@@ -1324,6 +1205,9 @@
                     "polars": "1.39.2",
                     "python": "3.14.3"
                 },
+                "MAXCOMBAT": {
+                    "maxcombat": "0.2.6"
+                },
                 "MERGE_BY_PLATFORM": {
                     "polars": "1.39.2",
                     "python": "3.14.3"
@@ -1343,11 +1227,6 @@
                     "polars": "1.39.2",
                     "python": "3.14.3"
                 },
-                "RECOMBAT": {
-                    "polars": "1.44.2",
-                    "python": "3.14.7",
-                    "scikit-learn": "1.9.1"
-                },
                 "RPK": {
                     "polars": "1.39.2",
                     "python": "3.14.3"
@@ -1357,7 +1236,7 @@
                     "python": "3.12.8"
                 },
                 "Workflow": {
-                    "nf-core/stableexpression": "v1.2.0"
+                    "nf-core/stableexpression": "v2.0.0"
                 }
             },
             [
@@ -1398,16 +1277,12 @@
                 "reporting/dash_app/environment.yml",
                 "reporting/dash_app/src",
                 "reporting/dash_app/src/callbacks",
-                "reporting/dash_app/src/callbacks/common.py",
                 "reporting/dash_app/src/callbacks/genes.py",
                 "reporting/dash_app/src/callbacks/samples.py",
                 "reporting/dash_app/src/components",
-                "reporting/dash_app/src/components/graphs.py",
+                "reporting/dash_app/src/components/core.py",
                 "reporting/dash_app/src/components/icons.py",
-                "reporting/dash_app/src/components/right_sidebar.py",
-                "reporting/dash_app/src/components/settings",
-                "reporting/dash_app/src/components/settings/genes.py",
-                "reporting/dash_app/src/components/settings/samples.py",
+                "reporting/dash_app/src/components/right_sidebars.py",
                 "reporting/dash_app/src/components/stores.py",
                 "reporting/dash_app/src/components/tables.py",
                 "reporting/dash_app/src/components/tooltips.py",
@@ -1435,8 +1310,8 @@
                 "global_gene_metadata.csv:md5,3b7a412c544dc438d9ebd2d4e02ad232",
                 "valid_gene_ids.txt:md5,4ad21987dcaa73c26149c65ee9234814",
                 "all_genes_summary.csv:md5,a7c7174e4cf4d74fb351b5ccaf66e0e7",
-                "style.css:md5,e6ba182eaf06980dbda49920efbf6e64",
-                "environment.yml:md5,dd081780e1f98d34b13289d019f8bb5b",
+                "style.css:md5,f557b5dbb0b5f0560551cee200d5ad83",
+                "environment.yml:md5,09f80e467c0379aa79e03665c59ba779",
                 "id_mapping_stats.csv:md5,b47d6ebd34e3fb11a40665b0a38db3da",
                 "missing_values_filter_stats.csv:md5,310182ec872cf37ffb81370dfcd01207",
                 "ratio_nulls.csv:md5,2272ebcf58ac8bb283d238f87d508b96",
@@ -1446,10 +1321,10 @@
                 "renaming_warning_reasons.tsv:md5,0a11a59b5b547a39ab7a0e4dac622173"
             ]
         ],
-        "timestamp": "2026-11-02T12:49:14.648223019",
+        "timestamp": "2026-12-10T08:13:36.263418491",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.7"
         }
     }
 }

@@ -17,7 +17,7 @@ nextflow_process {
             process {
                 """
                 input[0] = "solanum_tuberosum"
-                input[1] = file( '$projectDir/tests/test_data/workflows/sampled/solanum_tuberosum/valid_gene_ids.txt', checkIfExists: true)
+                input[1] = file( '$projectDir/../test-datasets/test_data/workflows/solanum_tuberosum/valid_gene_ids.txt', checkIfExists: true)
                 """
             }
         }
@@ -35,7 +35,7 @@ nextflow_process {
             process {
                 """
                 input[0] = "aspergillus_fumigatus"
-                input[1] = file( '$projectDir/tests/test_data/workflows/sampled/aspergillus_fumigatus/valid_gene_ids.txt', checkIfExists: true)
+                input[1] = file( '$projectDir/../test-datasets/test_data/workflows/aspergillus_fumigatus/valid_gene_ids.txt', checkIfExists: true)
                 """
             }
         }
@@ -52,7 +52,7 @@ nextflow_process {
             process {
                 """
                 input[0] = "canis_lupus"
-                input[1] = file( '$projectDir/tests/test_data/workflows/sampled/canis_lupus/valid_gene_ids.txt', checkIfExists: true)
+                input[1] = file( '$projectDir/../test-datasets/test_data/workflows/canis_lupus/valid_gene_ids.txt', checkIfExists: true)
                 """
             }
         }
@@ -76,7 +76,7 @@ nextflow_process {
             process {
                 """
                 input[0] = "vitis_vinifera"
-                input[1] = file( '$projectDir/tests/test_data/workflows/sampled/vitis_vinifera/valid_gene_ids.txt', checkIfExists: true)
+                input[1] = file( '$projectDir/../test-datasets/test_data/workflows/vitis_vinifera/valid_gene_ids.txt', checkIfExists: true)
                 """
             }
         }
