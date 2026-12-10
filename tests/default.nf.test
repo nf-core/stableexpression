@@ -10,7 +10,7 @@ nextflow_pipeline {
         when {
             params {
                 species = 'prunus persica'
-                gff_url = 'https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/plants/gff3/prunus_persica/Prunus_persica.Prunus_persica_NCBIv2.63.gff3.gz'
+                gff_url = 'ftp://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/plants/gff3/prunus_persica/Prunus_persica.Prunus_persica_NCBIv2.63.gff3.gz'
                 outdir = "$outputDir"
             }
         }
@@ -53,7 +53,7 @@ nextflow_pipeline {
                 skip_fetch_eatlas_accessions = true
                 skip_id_mapping = true
                 target_genes = "FBgn0268332"
-                gff_url = 'https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-62/metazoa/gff3/drosophila_simulans/Drosophila_simulans.ASM75419v3.62.gff3.gz'
+                gff_url = 'ftp://ftp.ebi.ac.uk/ensemblgenomes/pub/release-62/metazoa/gff3/drosophila_simulans/Drosophila_simulans.ASM75419v3.62.gff3.gz'
                 nb_sections = 20
                 outdir = "$outputDir"
             }
@@ -146,7 +146,7 @@ nextflow_pipeline {
                 species = "arabidopsis_thaliana"
                 accessions = 'E-GEOD-28223,E-GEOD-34655,E-GEOD-58856,E-TABM-919'
                 skip_fetch_eatlas_accessions = true
-                gff_url = 'https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/plants/gff3/arabidopsis_thaliana/Arabidopsis_thaliana.TAIR10.63.gff3.gz'
+                gff_url = 'ftp://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/plants/gff3/arabidopsis_thaliana/Arabidopsis_thaliana.TAIR10.63.gff3.gz'
                 outdir = "$outputDir"
             }
         }
@@ -195,7 +195,7 @@ nextflow_pipeline {
                 keywords = "leaf"
                 fetch_geo_accessions = true
                 datasets = "${projectDir}/tests/test_data/samplesheets/beta_vulgaris.csv"
-                gff_url = 'https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/plants/gff3/beta_vulgaris/Beta_vulgaris.RefBeet-1.2.2.63.gff3.gz'
+                gff_url = 'ftp://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/plants/gff3/beta_vulgaris/Beta_vulgaris.RefBeet-1.2.2.63.gff3.gz'
                 outdir = "$outputDir"
             }
         }
@@ -251,7 +251,7 @@ nextflow_pipeline {
             params {
                 species = 'aspergillus fumigatus'
                 download_only = true
-                gff_url = 'https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/fungi/gff3/aspergillus_fumigatus/Aspergillus_fumigatus.GCA000002655v1.63.gff3.gz'
+                gff_url = 'ftp://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/fungi/gff3/aspergillus_fumigatus/Aspergillus_fumigatus.GCA000002655v1.63.gff3.gz'
                 outdir = "$outputDir"
             }
         }
@@ -283,7 +283,7 @@ nextflow_pipeline {
                 species = 'arabidopsis thaliana'
                 accessions = "E-GEOD-51720"
                 skip_fetch_eatlas_accessions = true
-                gff_url = 'https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/plants/gff3/arabidopsis_thaliana/Arabidopsis_thaliana.TAIR10.63.gff3.gz'
+                gff_url = 'ftp://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/plants/gff3/arabidopsis_thaliana/Arabidopsis_thaliana.TAIR10.63.gff3.gz'
                 outdir = "$outputDir"
             }
         }
@@ -312,7 +312,7 @@ nextflow_pipeline {
                 skip_id_mapping = true
                 nb_sections = 1
                 skip_fetch_eatlas_accessions = true
-                gff_url = 'https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/plants/gff3/solanum_tuberosum/Solanum_tuberosum.SolTub_3.0.63.gff3.gz'
+                gff_url = 'ftp://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/plants/gff3/solanum_tuberosum/Solanum_tuberosum.SolTub_3.0.63.gff3.gz'
                 skip_dash_app = true
                 outdir = "$outputDir"
             }

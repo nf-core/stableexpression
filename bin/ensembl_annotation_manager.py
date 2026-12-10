@@ -5,7 +5,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import ClassVar
 from urllib.error import URLError
-from urllib.request import urlretrieve
+from urllib.request import urlopen, urlretrieve
 
 import httpx
 import pandas as pd
@@ -69,10 +69,18 @@ def send_get_request_to_ensembl(url: str) -> list[dict]:
 )
 def parse_page_data(url: str) -> BeautifulSoup:
     """Parse the HTML content of a page using BeautifulSoup."""
-    with httpx.Client(timeout=TIMEOUT) as client:
-        page = client.get(url)
-        page.raise_for_status()
-        return BeautifulSoup(page.content, "html.parser")
+    try:
+        with httpx.Client(timeout=TIMEOUT) as client:
+            page = client.get(url)
+            page.raise_for_status()
+            return BeautifulSoup(page.content, "html.parser")
+    except httpx.ConnectError as e:
+        logger.warning(f"Error parsing page {url}: {e}; falling back to urlopen")
+        with urlopen(url, timeout=TIMEOUT) as response:
+            return BeautifulSoup(response.read(), "html.parser")
+    except Exception as e:
+        logger.warning(f"Error parsing page {url}: {e}")
+        raise
 
 
 ##################################################################
@@ -138,7 +146,7 @@ class EnsemblAnnotationManager:
     ENSEMBL_VERTEBRATE_DIVISION: ClassVar[str] = "EnsemblVertebrates"
 
     ENSEMBL_GENOMES_BASE_URL: ClassVar[str] = (
-        "ftp://ftp.ebi.ac.uk/ensemblgenomes/pub/current/{}/gff3/"
+        "https://ftp.ebi.ac.uk/ensemblgenomes/pub/current/{}/gff3/"
     )
     ENSEMBL_VERTEBRATES_BASE_URL: ClassVar[str] = "https://ftp.ensembl.org/pub/current/gff3/"
     ENSEMBL_ORGANISMS_BASE_URL: ClassVar[str] = "https://ftp.ebi.ac.uk/pub/ensemblorganisms/"
