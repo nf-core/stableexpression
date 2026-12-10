@@ -4,6 +4,7 @@ import logging
 from datetime import datetime
 from pathlib import Path
 from typing import ClassVar
+from urllib.error import URLError
 from urllib.request import urlretrieve
 
 import httpx
@@ -137,7 +138,7 @@ class EnsemblAnnotationManager:
     ENSEMBL_VERTEBRATE_DIVISION: ClassVar[str] = "EnsemblVertebrates"
 
     ENSEMBL_GENOMES_BASE_URL: ClassVar[str] = (
-        "https://ftp.ebi.ac.uk/ensemblgenomes/pub/current/{}/gff3/"
+        "ftp://ftp.ebi.ac.uk/ensemblgenomes/pub/current/{}/gff3/"
     )
     ENSEMBL_VERTEBRATES_BASE_URL: ClassVar[str] = "https://ftp.ensembl.org/pub/current/gff3/"
     ENSEMBL_ORGANISMS_BASE_URL: ClassVar[str] = "https://ftp.ebi.ac.uk/pub/ensemblorganisms/"
@@ -452,6 +453,7 @@ class EnsemblAnnotationManager:
             max_size_df = max_size_df[~max_size_df["file"].str.endswith("chr.gff3.gz")]
         return max_size_df["file"].iloc[0]
 
+
     @staticmethod
     @retry(
         stop=stop_after_delay(STOP_RETRY_AFTER_DELAY),
@@ -461,6 +463,15 @@ class EnsemblAnnotationManager:
     def download_file(url: str, output_path: Path) -> None:
         """Download a file from a URL to a local path."""
         try:
+            urlretrieve(url, str(output_path))
+        except URLError as e:
+            if url.startswith("https://"):
+                url = url.replace("https://", "ftp://")
+            elif url.startswith("ftp://"):
+                url = url.replace("ftp://", "https://")
+            else:
+                raise e
+            # trying with new protocol
             urlretrieve(url, str(output_path))
         except Exception as e:
             logger.error(f"Failed to download file from {url}: {e}")
