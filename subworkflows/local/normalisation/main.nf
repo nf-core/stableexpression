@@ -3,7 +3,7 @@ include { MERGE_COUNTS as MERGE_BY_PLATFORM      } from '../../../modules/local/
 include { MERGE_COUNTS as REMERGE_BY_PLATFORM    } from '../../../modules/local/merge_counts'
 include { FILTER_GENES                           } from '../../../modules/local/filter_genes'
 include { IMPUTE_MISSING_VALUES                  } from '../../../modules/local/impute_missing_values'
-include { MAXCOMBAT                              } from '../../../modules/local/maxcombat'
+include { MAXCOMBAT                              } from '../../../modules/nf-core/maxcombat'
 include { SEPARATE_COUNTS                        } from '../../../modules/local/separate_counts'
 
 include { RNASEQ_NORMALISATION as RNASEQ              } from '../rnaseq_normalisation'
