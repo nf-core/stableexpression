@@ -57,8 +57,7 @@ workflow STABLEEXPRESSION {
         params.accessions ? channel.fromList( params.accessions.tokenize(',') ) : channel.empty(),
         params.accessions_file ? channel.fromPath(params.accessions_file, checkIfExists: true) : channel.empty(),
         params.excluded_accessions ? channel.fromList( params.excluded_accessions.tokenize(',') ) : channel.empty(),
-        params.excluded_accessions_file ? channel.fromPath(params.excluded_accessions_file, checkIfExists: true) : channel.empty(),
-        params.outdir
+        params.excluded_accessions_file ? channel.fromPath(params.excluded_accessions_file, checkIfExists: true) : channel.empty()
         )
 
     ch_accessions = GET_PUBLIC_ACCESSIONS.out.accessions
@@ -95,8 +94,7 @@ workflow STABLEEXPRESSION {
             params.skip_id_mapping,
             params.skip_cleaning_gene_ids,
             params.gene_id_mapping,
-            params.gene_metadata,
-            params.outdir
+            params.gene_metadata
         )
 
         ch_counts_ids_filtered_renamed    = ID_MAPPING.out.counts
@@ -113,8 +111,7 @@ workflow STABLEEXPRESSION {
 
         DATASET_ANALYSIS(
             ch_counts,
-            ch_valid_gene_ids,
-            params.outdir
+            ch_valid_gene_ids
         )
 
         ch_counts_samples_filtered     = DATASET_ANALYSIS.out.counts
@@ -133,8 +130,7 @@ workflow STABLEEXPRESSION {
             params.gff,
             params.gff_url,
             params.gene_length,
-            params.maxcombat_config,
-            params.outdir
+            params.maxcombat_config
         )
 
         ch_normalised_counts          = NORMALISATION.out.normalised
@@ -152,8 +148,7 @@ workflow STABLEEXPRESSION {
         STABILITY_SCORING (
             ch_normalised_counts,
             ch_non_imputed_counts,
-            ch_ratio_nulls_per_sample_file,
-            params.outdir
+            ch_ratio_nulls_per_sample_file
         )
 
         ch_stats_all_genes_with_scores = STABILITY_SCORING.out.summary_statistics

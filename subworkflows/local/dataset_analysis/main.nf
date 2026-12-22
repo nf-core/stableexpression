@@ -15,7 +15,6 @@ workflow DATASET_ANALYSIS {
     take:
     ch_counts
     ch_valid_gene_ids
-    outdir
 
     main:
 
@@ -45,7 +44,6 @@ workflow DATASET_ANALYSIS {
                                         name: 'ratio_nulls_per_sample.csv',
                                         seed: "sample,ratio",
                                         newLine: true,
-                                        storeDir: "${outdir}/statistics/",
                                         sort: true
                                     )
 

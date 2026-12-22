@@ -27,7 +27,6 @@ workflow NORMALISATION {
     gff_url
     gene_length_file
     maxcombat_config
-    outdir
 
     main:
 
@@ -93,8 +92,8 @@ workflow NORMALISATION {
     // MERGE ALL DESIGNS IN A SINGLE TABLE, PLATFORM PER PLATFORM
     // -----------------------------------------------------------------
 
-    ch_rnaseq_whole_design     = mergeDesign(ch_normalised_rnaseq_counts, "${outdir}/design/", 'rnaseq.whole_design.csv')
-    ch_microarray_whole_design = mergeDesign(ch_datasets.microarray,      "${outdir}/design/", 'microarray.whole_design.csv')
+    ch_rnaseq_whole_design     = mergeDesign(ch_normalised_rnaseq_counts, 'rnaseq.whole_design.csv')
+    ch_microarray_whole_design = mergeDesign(ch_datasets.microarray,      'microarray.whole_design.csv')
 
     ch_rnaseq_whole_design     = ch_rnaseq_whole_design.map     { file -> [ 'rnaseq' , file ] }
     ch_microarray_whole_design = ch_microarray_whole_design.map { file -> [ 'microarray', file ] }

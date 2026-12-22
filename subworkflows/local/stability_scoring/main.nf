@@ -18,7 +18,6 @@ workflow STABILITY_SCORING {
     ch_platform_counts_design // [ meta, count_file, design]
     ch_non_imputed_counts // [ meta, count_file]
     ch_ratio_nulls_per_sample_file
-    outdir
 
     main:
 
@@ -46,8 +45,7 @@ workflow STABILITY_SCORING {
                                             name: 'nb_samples_per_platform.csv',
                                             seed: "platform,nb_samples",
                                             newLine: true,
-                                            sort: true,
-                                            storeDir: "${outdir}/design/"
+                                            sort: true
                                         ) {
                                             item -> "${item.platform},${item.nb_samples}"
                                         }

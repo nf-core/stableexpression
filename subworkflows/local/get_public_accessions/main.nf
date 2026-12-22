@@ -17,7 +17,6 @@ workflow GET_PUBLIC_ACCESSIONS {
     ch_accessions_file
     ch_excluded_accessions
     ch_excluded_accessions_file
-    outdir
 
     main:
 
@@ -57,7 +56,6 @@ workflow GET_PUBLIC_ACCESSIONS {
             .map { accession -> accession.replace("E-GEOD-", "GSE") }
             .collectFile(
                 name: 'excluded_geo_accessions.txt',
-                storeDir: "${outdir}/geo/",
                 sort: true,
                 newLine: true
             )

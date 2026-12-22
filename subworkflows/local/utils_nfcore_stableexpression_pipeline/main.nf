@@ -489,7 +489,7 @@ def checkCounts(ch_counts, fetch_geo_accessions) {
 ========================================================================================
 */
 
-def mergeDesign(ch_datasets, output_dir, filename) {
+def mergeDesign(ch_datasets, filename) {
     return ch_datasets
                 .flatMap {
                     meta, file -> // extracts design file and adds batch column whenever missing (for custom datasets)
@@ -504,8 +504,7 @@ def mergeDesign(ch_datasets, output_dir, filename) {
                     name: filename,
                     seed: "batch,condition,sample",
                     newLine: true,
-                    sort: true,
-                    storeDir: output_dir
+                    sort: true
                 ) {
                     item -> "${item.batch},${item.condition},${item.sample}"
                 }
