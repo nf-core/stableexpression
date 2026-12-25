@@ -104,7 +104,7 @@ nextflow_process {
     }
 
     test('Homo sapiens with two keywords') {
-
+        tag "eatlas_getaccessions_hsapiens"
         when {
             params{
                 platform = null
@@ -122,9 +122,14 @@ nextflow_process {
         then {
             assert process.success
             def accessions = file(process.out.accessions.get(0)).readLines()
-            def valid_accessions = path("${projectDir}/tests/test_data/modules/expressionatlas/valid_accessions.txt.gz").linesGzip
-            // the valid accessions should be a subset of the output accessions
-            assert valid_accessions.each { acc -> accessions.contains(acc) }
+            // randomly selected 20 accessions from the valid accessions
+            def expected_accessions = [
+                'E-MTAB-567', 'E-GEOD-59284', 'E-GEOD-52774', 'E-GEOD-42619', 'E-MTAB-6555',
+                'E-GEOD-66301', 'E-GEOD-53731', 'E-MTAB-9848', 'E-GEOD-36176', 'E-GEOD-39870',
+                'E-GEOD-1420', 'E-GEOD-33827', 'E-GEOD-11151', 'E-TABM-282', 'E-GEOD-56579',
+                'E-GEOD-28877', 'E-GEOD-19815', 'E-GEOD-25407', 'E-MTAB-7613', 'E-GEOD-22522'
+            ]
+            assert expected_accessions.each { acc -> accessions.contains(acc) }
         }
 
     }

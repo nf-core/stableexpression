@@ -13,7 +13,7 @@ nextflow_process {
             }
             process {
                 """
-                input[0] = file("$projectDir/../test-datasets/test_data/modules/idmapping/gene_ids/solanum_tuberosum.txt", checkIfExists: true)
+                input[0] = file("https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/idmapping/gene_ids/solanum_tuberosum.txt", checkIfExists: true)
                 input[1] = "Solanum tuberosum"
                 """
             }
@@ -36,7 +36,7 @@ nextflow_process {
             }
             process {
                 """
-                input[0] = file("$projectDir/../test-datasets/test_data/modules/idmapping/gene_ids/canis_lupus.txt", checkIfExists: true)
+                input[0] = file("https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/idmapping/gene_ids/canis_lupus.txt", checkIfExists: true)
                 input[1] = "canis lupus"
                 """
             }
@@ -59,7 +59,7 @@ nextflow_process {
             }
             process {
                 """
-                input[0] = file("$projectDir/../test-datasets/test_data/modules/idmapping/gene_ids/gene_ids.txt", checkIfExists: true)
+                input[0] = file("https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/idmapping/gene_ids/gene_ids.txt", checkIfExists: true)
                 input[1] = "Solanum tuberosum"
                 """
             }

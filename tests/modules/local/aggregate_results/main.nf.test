@@ -13,14 +13,14 @@ nextflow_process {
             }
             process {
                 """
-                input[0] = file( '$projectDir/../test-datasets/test_data/modules/dataset_statistics/count.raw.cpm.quant_norm.parquet', checkIfExists: true)
+                input[0] = file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/dataset_statistics/count.raw.cpm.quant_norm.parquet', checkIfExists: true)
                 input[1] = [
-                    file( '$projectDir/../test-datasets/test_data/modules/aggregate_results/section_1.stats_with_scores.parquet', checkIfExists: true),
-                    file( '$projectDir/../test-datasets/test_data/modules/aggregate_results/section_2.stats_with_scores.parquet', checkIfExists: true)
+                    file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/aggregate_results/section_1.stats_with_scores.parquet', checkIfExists: true),
+                    file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/aggregate_results/section_2.stats_with_scores.parquet', checkIfExists: true)
                 ]
                 input[2] = []
-                input[3] = file( '$projectDir/../test-datasets/test_data/modules/aggregate_results/metadata.csv', checkIfExists: true)
-                input[4] = file( '$projectDir/../test-datasets/test_data/modules/aggregate_results/mapping.csv', checkIfExists: true)
+                input[3] = file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/aggregate_results/metadata.csv', checkIfExists: true)
+                input[4] = file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/aggregate_results/mapping.csv', checkIfExists: true)
                 input[5] = file( '$projectDir/assets/multiqc_config.custom_content.template.yaml', checkIfExists: true)
                 """
             }
@@ -43,14 +43,14 @@ nextflow_process {
             }
             process {
                 """
-                input[0] = file( '$projectDir/../test-datasets/test_data/modules/dataset_statistics/count.raw.cpm.quant_norm.parquet', checkIfExists: true)
+                input[0] = file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/dataset_statistics/count.raw.cpm.quant_norm.parquet', checkIfExists: true)
                 input[1] = [
-                    file( '$projectDir/../test-datasets/test_data/modules/aggregate_results/section_1.stats_with_scores.parquet', checkIfExists: true),
-                    file( '$projectDir/../test-datasets/test_data/modules/aggregate_results/section_2.stats_with_scores.parquet', checkIfExists: true)
+                    file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/aggregate_results/section_1.stats_with_scores.parquet', checkIfExists: true),
+                    file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/aggregate_results/section_2.stats_with_scores.parquet', checkIfExists: true)
                 ]
                 input[2] = ["ENSRNA049454747", "ENSRNA049434246"]
-                input[3] = file( '$projectDir/../test-datasets/test_data/modules/aggregate_results/metadata.csv', checkIfExists: true)
-                input[4] = file( '$projectDir/../test-datasets/test_data/modules/aggregate_results/mapping.csv', checkIfExists: true)
+                input[3] = file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/aggregate_results/metadata.csv', checkIfExists: true)
+                input[4] = file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/aggregate_results/mapping.csv', checkIfExists: true)
                 input[5] = file( '$projectDir/assets/multiqc_config.custom_content.template.yaml', checkIfExists: true)
                 """
             }
@@ -73,14 +73,14 @@ nextflow_process {
             }
             process {
                 """
-                input[0] = file( '$projectDir/../test-datasets/test_data/modules/dataset_statistics/count.raw.cpm.quant_norm.parquet', checkIfExists: true)
+                input[0] = file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/dataset_statistics/count.raw.cpm.quant_norm.parquet', checkIfExists: true)
                 input[1] = [
-                    file( '$projectDir/../test-datasets/test_data/modules/aggregate_results/section_1.stats_with_scores.parquet', checkIfExists: true),
-                    file( '$projectDir/../test-datasets/test_data/modules/aggregate_results/section_2.stats_with_scores.parquet', checkIfExists: true)
+                    file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/aggregate_results/section_1.stats_with_scores.parquet', checkIfExists: true),
+                    file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/aggregate_results/section_2.stats_with_scores.parquet', checkIfExists: true)
                 ]
                 input[2] = ["ENSRNA049454747", "UNKNOWNGENEID1234"]
                 input[3] = []
-                input[4] = file( '$projectDir/../test-datasets/test_data/modules/aggregate_results/mapping.csv', checkIfExists: true)
+                input[4] = file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/aggregate_results/mapping.csv', checkIfExists: true)
                 input[5] = file( '$projectDir/assets/multiqc_config.custom_content.template.yaml', checkIfExists: true)
                 """
             }
@@ -103,10 +103,10 @@ nextflow_process {
             }
             process {
                 """
-                input[0] = file( '$projectDir/../test-datasets/test_data/modules/dataset_statistics/count.raw.cpm.quant_norm.parquet', checkIfExists: true)
-                input[1] = file( '$projectDir/../test-datasets/test_data/modules/aggregate_results/section_1.stats_with_scores.parquet', checkIfExists: true)
+                input[0] = file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/dataset_statistics/count.raw.cpm.quant_norm.parquet', checkIfExists: true)
+                input[1] = file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/aggregate_results/section_1.stats_with_scores.parquet', checkIfExists: true)
                 input[2] = []
-                input[3] = file( '$projectDir/../test-datasets/test_data/modules/aggregate_results/metadata.csv', checkIfExists: true)
+                input[3] = file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/aggregate_results/metadata.csv', checkIfExists: true)
                 input[4] = []
                 input[5] = file( '$projectDir/assets/multiqc_config.custom_content.template.yaml', checkIfExists: true)
                 """

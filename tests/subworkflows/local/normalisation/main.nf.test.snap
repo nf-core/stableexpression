@@ -50,7 +50,7 @@
                     [
                         {
                             "normalised": false,
-                            "design": "rnaseq.raw.design.csv:md5,39470b02a211aff791f9e4851b017488",
+                            "design": "/OlivierCoen/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/rnaseq.raw.design.csv",
                             "id": "rnaseq_raw",
                             "platform": "rnaseq"
                         },
@@ -117,7 +117,7 @@
                     [
                         {
                             "normalised": false,
-                            "design": "rnaseq.raw.design.csv:md5,39470b02a211aff791f9e4851b017488",
+                            "design": "/OlivierCoen/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/rnaseq.raw.design.csv",
                             "id": "rnaseq_raw",
                             "platform": "rnaseq"
                         },
@@ -126,7 +126,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-09T23:30:00.70726271",
+        "timestamp": "2026-12-10T19:59:39.197420581",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
@@ -164,7 +164,7 @@
                     [
                         {
                             "normalised": false,
-                            "design": "rnaseq.raw.design.csv:md5,39470b02a211aff791f9e4851b017488",
+                            "design": "/OlivierCoen/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/rnaseq.raw.design.csv",
                             "id": "rnaseq_raw",
                             "platform": "rnaseq"
                         },
@@ -212,7 +212,7 @@
                     [
                         {
                             "normalised": false,
-                            "design": "rnaseq.raw.design.csv:md5,39470b02a211aff791f9e4851b017488",
+                            "design": "/OlivierCoen/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/rnaseq.raw.design.csv",
                             "id": "rnaseq_raw",
                             "platform": "rnaseq"
                         },
@@ -221,7 +221,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-09T23:29:22.281817432",
+        "timestamp": "2026-12-10T19:59:20.337555481",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"

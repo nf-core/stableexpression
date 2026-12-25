@@ -18,15 +18,15 @@ nextflow_workflow {
                     [
                         [
                             normalised: false,
-                            design: file( '$projectDir/../test-datasets/test_data/workflows/solanum_tuberosum/rnaseq.raw.design.csv', checkIfExists: true ),
+                            design: file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/rnaseq.raw.design.csv', checkIfExists: true ),
                             id: "rnaseq_raw",
                             platform: "rnaseq"
                         ],
-                        file( '$projectDir/../test-datasets/test_data/workflows/solanum_tuberosum/rnaseq.raw.csv', checkIfExists: true )
+                        file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/rnaseq.raw.csv', checkIfExists: true )
                     ]
                 )
                 input[1] = "solanum_tuberosum"
-                input[2] = channel.fromPath( '$projectDir/../test-datasets/test_data/workflows/solanum_tuberosum/valid_gene_ids.txt', checkIfExists: true )
+                input[2] = channel.fromPath( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/valid_gene_ids.txt', checkIfExists: true )
                 input[3] = false
                 input[4] = false
                 input[5] = null
@@ -58,24 +58,24 @@ nextflow_workflow {
                     [
                         [
                             normalised: false,
-                            design: file( '$projectDir/../test-datasets/test_data/workflows/solanum_tuberosum/rnaseq.raw.design.csv', checkIfExists: true ),
+                            design: file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/rnaseq.raw.design.csv', checkIfExists: true ),
                             id: "rnaseq_raw",
                             platform: "rnaseq"
                         ],
-                        file( '$projectDir/../test-datasets/test_data/workflows/solanum_tuberosum/rnaseq.raw.parquet', checkIfExists: true )
+                        file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/rnaseq.raw.parquet', checkIfExists: true )
                     ],
                     [
                         [
                             normalised: true,
-                            design: file( '$projectDir/../test-datasets/test_data/workflows/solanum_tuberosum/microarray.normalised.design.csv', checkIfExists: true ),
+                            design: file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/microarray.normalised.design.csv', checkIfExists: true ),
                             id: "microarray_normalised",
                             platform: "microarray"
                         ],
-                        file( '$projectDir/../test-datasets/test_data/workflows/solanum_tuberosum/microarray.normalised.parquet', checkIfExists: true )
+                        file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/microarray.normalised.parquet', checkIfExists: true )
                     ]
                 )
                 input[1] = "solanum_tuberosum"
-                input[2] = channel.fromPath( '$projectDir/../test-datasets/test_data/workflows/solanum_tuberosum/valid_gene_ids.txt', checkIfExists: true )
+                input[2] = channel.fromPath( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/valid_gene_ids.txt', checkIfExists: true )
                 input[3] = true
                 input[4] = false
                 input[5] = null
@@ -107,15 +107,15 @@ nextflow_workflow {
                     [
                         [
                             normalised: true,
-                            design: file( '$projectDir/../test-datasets/test_data/workflows/solanum_tuberosum/microarray.normalised.design.csv', checkIfExists: true ),
+                            design: file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/microarray.normalised.design.csv', checkIfExists: true ),
                             id: "microarray_normalised",
                             platform: "microarray"
                         ],
-                        file( 'https://raw.githubusercontent.com/OlivierCoen/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/microarray.normalised.parquet', checkIfExists: true )
+                        file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/microarray.normalised.parquet', checkIfExists: true )
                     ]
                 )
                 input[1] = "solanum_tuberosum"
-                input[2] = channel.fromPath( '$projectDir/../test-datasets/test_data/workflows/solanum_tuberosum/valid_gene_ids.txt', checkIfExists: true )
+                input[2] = channel.fromPath( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/valid_gene_ids.txt', checkIfExists: true )
                 input[3] = false
                 input[4] = true
                 input[5] = null

@@ -15,9 +15,9 @@ nextflow_process {
                 """
                 input[0] = [
                     [section: "section_1"],
-                    file( '$projectDir/../test-datasets/test_data/modules/stability_scores/stability_values.normfinder.parquet', checkIfExists: true),
-                    file( '$projectDir/../test-datasets/test_data/modules/stability_scores/genorm.m_measures.parquet', checkIfExists: true),
-                    file( '$projectDir/../test-datasets/test_data/modules/stability_scores/stats_all_genes.parquet', checkIfExists: true),
+                    file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/stability_scores/stability_values.normfinder.parquet', checkIfExists: true),
+                    file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/stability_scores/genorm.m_measures.parquet', checkIfExists: true),
+                    file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/stability_scores/stats_all_genes.parquet', checkIfExists: true),
                 ]
                 """
             }
@@ -42,9 +42,9 @@ nextflow_process {
                 """
                 input[0] = [
                     [section: "section_1"],
-                    file( '$projectDir/../test-datasets/test_data/modules/stability_scores/stability_values.normfinder.parquet', checkIfExists: true),
-                    file( '$projectDir/../test-datasets/test_data/modules/stability_scores/genorm.m_measures.parquet', checkIfExists: true),
-                    file( '$projectDir/../test-datasets/test_data/modules/stability_scores/stats_all_genes.parquet', checkIfExists: true),
+                    file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/stability_scores/stability_values.normfinder.parquet', checkIfExists: true),
+                    file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/stability_scores/genorm.m_measures.parquet', checkIfExists: true),
+                    file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/stability_scores/stats_all_genes.parquet', checkIfExists: true),
                 ]
                 """
             }

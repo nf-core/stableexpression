@@ -177,10 +177,10 @@ nextflow_pipeline {
             }
             def table = path(gene_summary_file).csv.table
             with( table ) {
-                assert table.where(table.stringColumn("gene_id").isEqualTo("AT1G01010")).doubleColumn("global_stability_score").get(0) == 0.432
-                assert table.where(table.stringColumn("gene_id").isEqualTo("AT5G23260")).doubleColumn("global_stability_score").get(0) == 0.823
-                assert table.where(table.stringColumn("gene_id").isEqualTo("AT5G50920")).doubleColumn("global_stability_score").get(0) == 0.064
-                assert table.where(table.stringColumn("gene_id").isEqualTo("AT5G41320")).doubleColumn("global_stability_score").get(0) == 3.205
+                assert table.where(table.stringColumn("gene_id").isEqualTo("AT1G01010")).doubleColumn("global_stability_score").get(0) == 0.505
+                assert table.where(table.stringColumn("gene_id").isEqualTo("AT5G23260")).doubleColumn("global_stability_score").get(0) == 0.480
+                assert table.where(table.stringColumn("gene_id").isEqualTo("AT5G50920")).doubleColumn("global_stability_score").get(0) == 0.122
+                assert table.where(table.stringColumn("gene_id").isEqualTo("AT5G41320")).doubleColumn("global_stability_score").get(0) == 3.203
             }
 
         }

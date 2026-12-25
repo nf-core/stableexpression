@@ -14,7 +14,7 @@ nextflow_process {
                 """
                 input[0] = [
                     [ id: "accession" ],
-                    file('$projectDir/../test-datasets/test_data/modules/normalisation/base/pseudocounts.csv')
+                    file('https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/normalisation/base/pseudocounts.csv')
                 ]
                 """
             }
@@ -37,7 +37,7 @@ nextflow_process {
                 """
                 input[0] = [
                     [ id: "test" ],
-                    file('$projectDir/../test-datasets/test_data/modules/normalisation/base/tpm.tsv')
+                    file('https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/normalisation/base/tpm.tsv')
                 ]
                 """
             }
