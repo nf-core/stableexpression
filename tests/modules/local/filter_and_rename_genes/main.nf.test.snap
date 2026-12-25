@@ -54,7 +54,7 @@
                 "0": [
                     [
                         {
-                            "dataset": "test"
+                            "id": "test"
                         },
                         "counts.ensembl_ids.renamed.parquet:md5,240e4ecc8be3610bdf182c48f78426e2"
                     ]
@@ -91,17 +91,17 @@
                 "counts": [
                     [
                         {
-                            "dataset": "test"
+                            "id": "test"
                         },
                         "counts.ensembl_ids.renamed.parquet:md5,240e4ecc8be3610bdf182c48f78426e2"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-10-22T12:34:03.431329278",
+        "timestamp": "2026-12-10T08:31:10.297872399",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.2"
+            "nextflow": "26.10.7"
         }
     },
     "No valid gene": {

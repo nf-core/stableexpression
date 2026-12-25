@@ -12,8 +12,8 @@ nextflow_process {
             process {
                 """
                 input[0] = [
-                     [dataset: 'test'],
-                     file( '$projectDir/tests/test_data/modules/dataset_statistics/input/count.raw.cpm.quant_norm.parquet', checkIfExists: true)
+                     [id: 'test'],
+                     file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/dataset_statistics/count.raw.cpm.quant_norm.parquet', checkIfExists: true)
                 ]
                 """
             }

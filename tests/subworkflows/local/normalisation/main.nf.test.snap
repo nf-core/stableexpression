@@ -7,14 +7,14 @@
                         {
                             "platform": "microarray"
                         },
-                        "microarray.corrected.parquet:md5,bbf65ff3e4c374cc4f8d7db8e5bf42d2",
+                        "microarray.corrected.parquet:md5,78810a9cb0106181faae02ba56e5c761",
                         "microarray.whole_design.csv:md5,4c2932b70f07ddbb290f372d79f151d7"
                     ],
                     [
                         {
                             "platform": "rnaseq"
                         },
-                        "rnaseq.corrected.parquet:md5,005bbdbabc2e53ad5f1285985c699530",
+                        "rnaseq.corrected.parquet:md5,ea2251f1fb9b1705f94b2c925bc2827d",
                         "rnaseq.whole_design.csv:md5,44bcdbc0928dca0514a15ba085a36fb8"
                     ]
                 ],
@@ -50,8 +50,8 @@
                     [
                         {
                             "normalised": false,
-                            "design": "rnaseq.raw.design.csv:md5,39470b02a211aff791f9e4851b017488",
-                            "dataset": "rnaseq_raw",
+                            "design": "/OlivierCoen/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/rnaseq.raw.design.csv",
+                            "id": "rnaseq_raw",
                             "platform": "rnaseq"
                         },
                         "rnaseq.raw.edger_log2.parquet:md5,6c21999425d0210121f21651e875af3b"
@@ -102,14 +102,14 @@
                         {
                             "platform": "microarray"
                         },
-                        "microarray.corrected.parquet:md5,bbf65ff3e4c374cc4f8d7db8e5bf42d2",
+                        "microarray.corrected.parquet:md5,78810a9cb0106181faae02ba56e5c761",
                         "microarray.whole_design.csv:md5,4c2932b70f07ddbb290f372d79f151d7"
                     ],
                     [
                         {
                             "platform": "rnaseq"
                         },
-                        "rnaseq.corrected.parquet:md5,005bbdbabc2e53ad5f1285985c699530",
+                        "rnaseq.corrected.parquet:md5,ea2251f1fb9b1705f94b2c925bc2827d",
                         "rnaseq.whole_design.csv:md5,44bcdbc0928dca0514a15ba085a36fb8"
                     ]
                 ],
@@ -117,8 +117,8 @@
                     [
                         {
                             "normalised": false,
-                            "design": "rnaseq.raw.design.csv:md5,39470b02a211aff791f9e4851b017488",
-                            "dataset": "rnaseq_raw",
+                            "design": "/OlivierCoen/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/rnaseq.raw.design.csv",
+                            "id": "rnaseq_raw",
                             "platform": "rnaseq"
                         },
                         "rnaseq.raw.edger_log2.parquet:md5,6c21999425d0210121f21651e875af3b"
@@ -126,10 +126,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-10-26T23:57:32.085668037",
+        "timestamp": "2026-12-10T19:59:39.197420581",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.2"
+            "nextflow": "26.10.7"
         }
     },
     "Should not fail": {
@@ -140,7 +140,7 @@
                         {
                             "platform": "rnaseq"
                         },
-                        "rnaseq.corrected.parquet:md5,08685307dbe4d6b9ac89b537b779efaa",
+                        "rnaseq.corrected.parquet:md5,75d5259245d7c320119fa0dccee38817",
                         "rnaseq.whole_design.csv:md5,44bcdbc0928dca0514a15ba085a36fb8"
                     ]
                 ],
@@ -164,8 +164,8 @@
                     [
                         {
                             "normalised": false,
-                            "design": "rnaseq.raw.design.csv:md5,39470b02a211aff791f9e4851b017488",
-                            "dataset": "rnaseq_raw",
+                            "design": "/OlivierCoen/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/rnaseq.raw.design.csv",
+                            "id": "rnaseq_raw",
                             "platform": "rnaseq"
                         },
                         "rnaseq.raw.rpk.edger_log2.parquet:md5,00c0ead7e526331eef97dddf46d2aa0e"
@@ -204,7 +204,7 @@
                         {
                             "platform": "rnaseq"
                         },
-                        "rnaseq.corrected.parquet:md5,08685307dbe4d6b9ac89b537b779efaa",
+                        "rnaseq.corrected.parquet:md5,75d5259245d7c320119fa0dccee38817",
                         "rnaseq.whole_design.csv:md5,44bcdbc0928dca0514a15ba085a36fb8"
                     ]
                 ],
@@ -212,8 +212,8 @@
                     [
                         {
                             "normalised": false,
-                            "design": "rnaseq.raw.design.csv:md5,39470b02a211aff791f9e4851b017488",
-                            "dataset": "rnaseq_raw",
+                            "design": "/OlivierCoen/test-datasets/stableexpression/test_data/workflows/solanum_tuberosum/rnaseq.raw.design.csv",
+                            "id": "rnaseq_raw",
                             "platform": "rnaseq"
                         },
                         "rnaseq.raw.rpk.edger_log2.parquet:md5,00c0ead7e526331eef97dddf46d2aa0e"
@@ -221,10 +221,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-11T23:15:21.242136638",
+        "timestamp": "2026-12-10T19:59:20.337555481",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.7"
         }
     },
     "Microarray only - quantile normalisation to normal distribution": {

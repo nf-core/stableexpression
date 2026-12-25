@@ -15,10 +15,10 @@ nextflow_process {
                 """
                 input[0] = [
                     [ platform: 'rnaseq' ],
-                    file( '$projectDir/tests/test_data/modules/dataset_statistics/input/count.raw.cpm.quant_norm.parquet', checkIfExists: true),
-                    file( '$projectDir/tests/test_data/modules/dataset_statistics/input/count2.raw.cpm.quant_norm.parquet', checkIfExists: true)
+                    file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/dataset_statistics/count.raw.cpm.quant_norm.parquet', checkIfExists: true),
+                    file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/dataset_statistics/count2.raw.cpm.quant_norm.parquet', checkIfExists: true)
                 ]
-                input[1] = file( '$projectDir/tests/test_data/modules/compute_gene_statistics/input/ratio_nulls_per_sample.csv', checkIfExists: true)
+                input[1] = file( 'https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/compute_gene_statistics/ratio_nulls_per_sample.csv', checkIfExists: true)
                 """
             }
         }

@@ -12,12 +12,12 @@ nextflow_process {
                 """
                 input[0] = channel.of(
                     [
-                        [ dataset: "test" ],
-                        file("$projectDir/tests/test_data/modules/idmapping/base/counts.ensembl_ids.csv", checkIfExists: true)
+                        [ id: "test" ],
+                        file("https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/idmapping/base/counts.ensembl_ids.csv", checkIfExists: true)
                     ]
                 )
-                input[1] = file("$projectDir/tests/test_data/modules/idmapping/mapped/mapped_gene_ids.csv", checkIfExists: true)
-                input[2] = file("$projectDir/tests/test_data/modules/idmapping/mapped/valid_gene_ids.txt", checkIfExists: true)
+                input[1] = file("https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/idmapping/mapped/mapped_gene_ids.csv", checkIfExists: true)
+                input[2] = file("https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/idmapping/mapped/valid_gene_ids.txt", checkIfExists: true)
                 """
             }
         }
@@ -38,12 +38,12 @@ nextflow_process {
                 """
                 input[0] = channel.of(
                     [
-                        [ dataset: "test" ],
-                        file("$projectDir/tests/test_data/modules/idmapping/base/counts.ensembl_ids.csv", checkIfExists: true)
+                        [ id: "test" ],
+                        file("https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/idmapping/base/counts.ensembl_ids.csv", checkIfExists: true)
                     ]
                 )
-                input[1] = file("$projectDir/tests/test_data/modules/idmapping/mapped/mapped_gene_ids.csv", checkIfExists: true)
-                input[2] = file("$projectDir/tests/test_data/modules/idmapping/mapped/no_valid_gene_id.txt", checkIfExists: true)
+                input[1] = file("https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/idmapping/mapped/mapped_gene_ids.csv", checkIfExists: true)
+                input[2] = file("https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/idmapping/mapped/no_valid_gene_id.txt", checkIfExists: true)
                 """
             }
         }
@@ -66,12 +66,12 @@ nextflow_process {
                 """
                 input[0] = channel.of(
                     [
-                        [ dataset: "test" ],
-                        file("$projectDir/tests/test_data/modules/idmapping/tsv/counts.ensembl_ids.tsv", checkIfExists: true)
+                        [ id: "test" ],
+                        file("https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/idmapping/tsv/counts.ensembl_ids.tsv", checkIfExists: true)
                     ]
                 )
-                input[1] = file( "$projectDir/tests/test_data/modules/idmapping/tsv/mapping.tsv", checkIfExists: true)
-                input[2] = file("$projectDir/tests/test_data/modules/idmapping/tsv/valid_gene_ids.txt", checkIfExists: true)
+                input[1] = file( "https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/idmapping/tsv/mapping.tsv", checkIfExists: true)
+                input[2] = file("https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/idmapping/tsv/valid_gene_ids.txt", checkIfExists: true)
                 """
             }
         }

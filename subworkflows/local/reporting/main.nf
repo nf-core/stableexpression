@@ -53,12 +53,9 @@ workflow REPORTING {
                         .map { gene_id -> gene_id.trim() }
                         .filter { gene_id -> gene_id != "" }
                         .unique()
-                        .toSortedList { file1, file2 -> file1.name <=> file2.name }
+                        .toSortedList()
 
-    ch_custom_content_multiqc_config_template = channel.fromPath(
-                                                    "${projectDir}/assets/multiqc_config.custom_content.template.yaml",
-                                                    checkIfExists: true
-                                                )
+    ch_custom_content_multiqc_config_template = file("${projectDir}/assets/multiqc_config.custom_content.template.yaml", checkIfExists: true)
 
     AGGREGATE_RESULTS (
         ch_sorted_normalised_counts, // as many files as platforms
@@ -66,7 +63,7 @@ workflow REPORTING {
         ch_target_gene_list,
         ch_whole_gene_metadata.collect().ifEmpty([]), // 1 file - handle case where there are no mappings
         ch_whole_gene_id_mapping.collect().ifEmpty([]), // 1 file - handle case where there are no mappings
-        ch_custom_content_multiqc_config_template.collect() // 1 file
+        ch_custom_content_multiqc_config_template
     )
 
     ch_all_genes_summary                   = AGGREGATE_RESULTS.out.all_genes_summary
@@ -83,13 +80,15 @@ workflow REPORTING {
         MERGE_COUNTS(
             ch_sorted_normalised_counts.map { files -> [ [ platform: 'all'], files ] }
         )
+
+        ch_dash_app_folder = file("${projectDir}/assets/dash_app", type: 'dir', checkIfExists: true)
+
         DASH_APP(
             MERGE_COUNTS.out.counts.map { _meta, file -> file }.collect(),
-            ch_all_genes_summary.collect()
+            ch_all_genes_summary.collect(),
+            ch_dash_app_folder
         )
         ch_dash_app        = DASH_APP.out.app
-        ch_versions        = ch_versions.mix ( DASH_APP.out.versions )
-
     }
 
     // ------------------------------------------------------------------------------------
@@ -100,8 +99,7 @@ workflow REPORTING {
                             .collectFile(
                                 name: 'id_mapping_stats.csv',
                                 seed: "dataset,final,merged,not_valid,unmapped",
-                                newLine: true,
-                                storeDir: "${outdir}/statistics/"
+                                newLine: true
                             ) {
                                 item -> "${item[0]},${item[1]},${item[2]},${item[3]},${item[4]}"
                             }
@@ -110,8 +108,7 @@ workflow REPORTING {
                                         .collectFile(
                                             name: 'missing_values_filter_stats.csv',
                                             seed: "dataset,kept,rejected",
-                                            newLine: true,
-                                            storeDir: "${outdir}/statistics/"
+                                            newLine: true
                                         ) {
                                             item -> "${item[0]},${item[1]},${item[2]}"
                                         }
@@ -120,8 +117,7 @@ workflow REPORTING {
                                 .collectFile(
                                     name: 'zero_values_filter_stats.csv',
                                     seed: "dataset,kept,rejected",
-                                    newLine: true,
-                                    storeDir: "${outdir}/statistics/"
+                                    newLine: true
                                 ) {
                                     item -> "${item[0]},${item[1]},${item[2]}"
                                 }
@@ -135,8 +131,7 @@ workflow REPORTING {
                             .collectFile(
                                 name: 'skewness.csv',
                                 newLine: true,
-                                sort: true,
-                                storeDir: "${outdir}/statistics/"
+                                sort: true
                             )
 
 
@@ -145,18 +140,16 @@ workflow REPORTING {
                             .collectFile(
                                 name: 'ratio_zeros.csv',
                                 newLine: true,
-                                sort: true,
-                                storeDir: "${outdir}/statistics/"
-                                )
+                                sort: true
+                            )
 
     ch_ratio_nulls      = channel.topic('ratio_nulls')
                             .map { dataset, file -> "${dataset},${file.readLines()[0]}" } // concatenate dataset name with ratio values
                             .collectFile(
                                 name: 'ratio_nulls.csv',
                                 newLine: true,
-                                sort: true,
-                                storeDir: "${outdir}/statistics/"
-                                )
+                                sort: true
+                            )
 
     ch_stat_files = ch_skewness
                         .mix( ch_ratio_nulls )
@@ -174,8 +167,7 @@ workflow REPORTING {
                                         name: 'eatlas_failure_reasons.csv',
                                         seed: "Accession,Reason",
                                         newLine: true,
-                                        sort: true,
-                                        storeDir: "${outdir}/errors/",
+                                        sort: true
                                     ) {
                                         item -> "${item[0]},${item[1]}"
                                     }
@@ -186,8 +178,7 @@ workflow REPORTING {
                                         name: 'eatlas_warning_reasons.csv',
                                         seed: "Accession,Reason",
                                         newLine: true,
-                                        sort: true,
-                                        storeDir: "${outdir}/warnings/"
+                                        sort: true
                                     ) {
                                         item -> "${item[0]},${item[1]}"
                                     }
@@ -198,8 +189,7 @@ workflow REPORTING {
                                     name: 'geo_failure_reasons.csv',
                                     seed: "Accession,Reason",
                                     newLine: true,
-                                    sort: true,
-                                    storeDir: "${outdir}/errors/"
+                                    sort: true
                                 ) {
                                     item -> "${item[0]},${item[1]}"
                                 }
@@ -211,8 +201,7 @@ workflow REPORTING {
                                     name: 'geo_warning_reasons.csv',
                                     seed: "Accession,Reason",
                                     newLine: true,
-                                    sort: true,
-                                    storeDir: "${outdir}/warnings/"
+                                    sort: true
                                 ) {
                                     item -> "${item[0]},${item[1]}"
                                 }
@@ -223,8 +212,7 @@ workflow REPORTING {
                                             name: 'id_cleaning_failure_reasons.tsv',
                                             seed: "Dataset\tReason",
                                             newLine: true,
-                                            sort: true,
-                                            storeDir: "${outdir}/errors/"
+                                            sort: true
                                         ) {
                                             item -> "${item[0]}\t${item[1]}"
                                         }
@@ -235,8 +223,7 @@ workflow REPORTING {
                                             name: 'renaming_warning_reasons.tsv',
                                             seed: "Dataset\tReason",
                                             newLine: true,
-                                            sort: true,
-                                            storeDir: "${outdir}/warnings/"
+                                            sort: true
                                         ) {
                                             item -> "${item[0]}\t${item[1]}"
                                         }
@@ -247,8 +234,7 @@ workflow REPORTING {
                                             name: 'renaming_failure_reasons.tsv',
                                             seed: "Dataset\tReason",
                                             newLine: true,
-                                            sort: true,
-                                            storeDir: "${outdir}/errors/"
+                                            sort: true
                                         ) {
                                             item -> "${item[0]}\t${item[1]}"
                                         }
@@ -259,8 +245,7 @@ workflow REPORTING {
                                                 name: 'normalisation_warning_reasons.tsv',
                                                 seed: "Dataset\tReason",
                                                 newLine: true,
-                                                sort: true,
-                                                storeDir: "${outdir}/warnings/"
+                                                sort: true
                                             ) {
                                                 item -> "${item[0]}\t${item[1]}"
                                             }
@@ -271,8 +256,7 @@ workflow REPORTING {
                                                 name: 'normalisation_failure_reasons.tsv',
                                                 seed: "Dataset\tReason",
                                                 newLine: true,
-                                                sort: true,
-                                                storeDir: "${outdir}/errors/"
+                                                sort: true
                                             ) {
                                                 item -> "${item[0]}\t${item[1]}"
                                             }

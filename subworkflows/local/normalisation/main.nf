@@ -3,7 +3,7 @@ include { MERGE_COUNTS as MERGE_BY_PLATFORM      } from '../../../modules/local/
 include { MERGE_COUNTS as REMERGE_BY_PLATFORM    } from '../../../modules/local/merge_counts'
 include { FILTER_GENES                           } from '../../../modules/local/filter_genes'
 include { IMPUTE_MISSING_VALUES                  } from '../../../modules/local/impute_missing_values'
-include { RECOMBAT                               } from '../../../modules/local/recombat'
+include { MAXCOMBAT                              } from '../../../modules/nf-core/maxcombat'
 include { SEPARATE_COUNTS                        } from '../../../modules/local/separate_counts'
 
 include { RNASEQ_NORMALISATION as RNASEQ              } from '../rnaseq_normalisation'
@@ -26,7 +26,7 @@ workflow NORMALISATION {
     gff_file
     gff_url
     gene_length_file
-    outdir
+    maxcombat_config
 
     main:
 
@@ -92,8 +92,8 @@ workflow NORMALISATION {
     // MERGE ALL DESIGNS IN A SINGLE TABLE, PLATFORM PER PLATFORM
     // -----------------------------------------------------------------
 
-    ch_rnaseq_whole_design     = mergeDesign(ch_normalised_rnaseq_counts, "${outdir}/design/", 'rnaseq.whole_design.csv')
-    ch_microarray_whole_design = mergeDesign(ch_datasets.microarray,        "${outdir}/design/", 'microarray.whole_design.csv')
+    ch_rnaseq_whole_design     = mergeDesign(ch_normalised_rnaseq_counts, 'rnaseq.whole_design.csv')
+    ch_microarray_whole_design = mergeDesign(ch_datasets.microarray,      'microarray.whole_design.csv')
 
     ch_rnaseq_whole_design     = ch_rnaseq_whole_design.map     { file -> [ 'rnaseq' , file ] }
     ch_microarray_whole_design = ch_microarray_whole_design.map { file -> [ 'microarray', file ] }
@@ -107,26 +107,22 @@ workflow NORMALISATION {
     if ( !quantile_normalisation ) {
 
         // -----------------------------------------------------------------
-        // RECOMBAT
+        // MAXCOMBAT
         // -----------------------------------------------------------------
         // the default is to correct batch effects, platform per platform
         // first, counts are merged together, platform pre platform
-        // then, reCombat is applied on the merged dataframe
+        // then, maxcombat is applied on the merged dataframe
 
-        RECOMBAT( ch_counts_with_design )
+        ch_maxcombat_config = maxcombat_config ?
+            file(maxcombat_config, checkIfExists: true) :
+            file("$projectDir/assets/maxcombat/config.json", checkIfExists: true)
 
-        ch_corrected_counts = RECOMBAT.out.counts
+        MAXCOMBAT(
+            ch_counts_with_design.map { meta, file, design -> [[id: meta.platform], file, design] },
+            ch_maxcombat_config
+        )
 
-        // -----------------------------------------------------------------
-        // LOGGING NB OF EXCLUDED ORPHAN SAMPLES IF > 0
-        // -----------------------------------------------------------------
-
-        RECOMBAT.out.nb_excluded_orphan_samples.map { meta, nb_samples ->
-            nb_samples = nb_samples.toInteger()
-            if ( nb_samples > 0 ) {
-                log.warn("${nb_samples} orphan samples were excluded from platform ${meta.platform}")
-            }
-        }
+        ch_corrected_counts = MAXCOMBAT.out.counts.map { meta, file -> [[platform: meta.id], file] }
 
 
     } else {
@@ -142,7 +138,7 @@ workflow NORMALISATION {
         SEPARATE_COUNTS( ch_counts_with_design )
 
         ch_separated_datasets = SEPARATE_COUNTS.out.counts
-                                    .map { meta, file -> [ [ dataset: file.baseName, platform: meta.platform ], file ] }
+                                    .map { meta, file -> [ [ id: file.baseName, platform: meta.platform ], file ] }
 
         // ------------------------------------------------------------------------------------
         // QUANTILE NORMALISATION

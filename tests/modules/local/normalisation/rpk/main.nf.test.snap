@@ -5,7 +5,7 @@
                 "0": [
                     [
                         {
-                            "dataset": "test"
+                            "id": "test"
                         },
                         "counts.rpk.parquet:md5,cebfe5eab31c8000f66e43dcb6c53243"
                     ]
@@ -33,17 +33,17 @@
                 "counts": [
                     [
                         {
-                            "dataset": "test"
+                            "id": "test"
                         },
                         "counts.rpk.parquet:md5,cebfe5eab31c8000f66e43dcb6c53243"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-10-01T11:24:20.518447177",
+        "timestamp": "2026-12-10T08:40:40.970008197",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "One group": {
@@ -52,7 +52,7 @@
                 "0": [
                     [
                         {
-                            "dataset": "test"
+                            "id": "test"
                         },
                         "counts.rpk.parquet:md5,d4476faba9ec7826d2e97967d14dc24e"
                     ]
@@ -80,17 +80,17 @@
                 "counts": [
                     [
                         {
-                            "dataset": "test"
+                            "id": "test"
                         },
                         "counts.rpk.parquet:md5,d4476faba9ec7826d2e97967d14dc24e"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-10-01T11:24:36.201047303",
+        "timestamp": "2026-12-10T08:40:51.269054524",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "TSV files": {
@@ -99,7 +99,7 @@
                 "0": [
                     [
                         {
-                            "dataset": "test"
+                            "id": "test"
                         },
                         "counts.rpk.parquet:md5,cebfe5eab31c8000f66e43dcb6c53243"
                     ]
@@ -127,17 +127,17 @@
                 "counts": [
                     [
                         {
-                            "dataset": "test"
+                            "id": "test"
                         },
                         "counts.rpk.parquet:md5,cebfe5eab31c8000f66e43dcb6c53243"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-10-01T11:24:44.114862732",
+        "timestamp": "2026-12-10T08:40:56.501880615",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "Rows with many zeros": {
@@ -146,7 +146,7 @@
                 "0": [
                     [
                         {
-                            "dataset": "test"
+                            "id": "test"
                         },
                         "counts.rpk.parquet:md5,cd90fd463fb20a15b0862428c66d28d1"
                     ]
@@ -174,17 +174,17 @@
                 "counts": [
                     [
                         {
-                            "dataset": "test"
+                            "id": "test"
                         },
                         "counts.rpk.parquet:md5,cd90fd463fb20a15b0862428c66d28d1"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-10-01T11:24:28.575582518",
+        "timestamp": "2026-12-10T08:40:45.990418287",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "Pseudocounts": {
@@ -193,7 +193,7 @@
                 "0": [
                     [
                         {
-                            "dataset": "accession"
+                            "id": "accession"
                         },
                         "pseudocounts.rpk.parquet:md5,938a71042acb778f554f897e9f926bd3"
                     ]
@@ -221,17 +221,17 @@
                 "counts": [
                     [
                         {
-                            "dataset": "accession"
+                            "id": "accession"
                         },
                         "pseudocounts.rpk.parquet:md5,938a71042acb778f554f897e9f926bd3"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-10-01T11:53:19.483191894",
+        "timestamp": "2026-12-10T08:41:01.660420865",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     }
 }

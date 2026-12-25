@@ -4,7 +4,8 @@ import logging
 from datetime import datetime
 from pathlib import Path
 from typing import ClassVar
-from urllib.request import urlretrieve
+from urllib.error import URLError
+from urllib.request import urlopen, urlretrieve
 
 import httpx
 import pandas as pd
@@ -68,10 +69,18 @@ def send_get_request_to_ensembl(url: str) -> list[dict]:
 )
 def parse_page_data(url: str) -> BeautifulSoup:
     """Parse the HTML content of a page using BeautifulSoup."""
-    with httpx.Client(timeout=TIMEOUT) as client:
-        page = client.get(url)
-        page.raise_for_status()
-        return BeautifulSoup(page.content, "html.parser")
+    try:
+        with httpx.Client(timeout=TIMEOUT) as client:
+            page = client.get(url)
+            page.raise_for_status()
+            return BeautifulSoup(page.content, "html.parser")
+    except httpx.ConnectError as e:
+        logger.warning(f"Error parsing page {url}: {e}; falling back to urlopen")
+        with urlopen(url, timeout=TIMEOUT) as response:
+            return BeautifulSoup(response.read(), "html.parser")
+    except Exception as e:
+        logger.warning(f"Error parsing page {url}: {e}")
+        raise
 
 
 ##################################################################
@@ -452,6 +461,7 @@ class EnsemblAnnotationManager:
             max_size_df = max_size_df[~max_size_df["file"].str.endswith("chr.gff3.gz")]
         return max_size_df["file"].iloc[0]
 
+
     @staticmethod
     @retry(
         stop=stop_after_delay(STOP_RETRY_AFTER_DELAY),
@@ -461,6 +471,15 @@ class EnsemblAnnotationManager:
     def download_file(url: str, output_path: Path) -> None:
         """Download a file from a URL to a local path."""
         try:
+            urlretrieve(url, str(output_path))
+        except URLError as e:
+            if url.startswith("https://"):
+                url = url.replace("https://", "ftp://")
+            elif url.startswith("ftp://"):
+                url = url.replace("ftp://", "https://")
+            else:
+                raise e
+            # trying with new protocol
             urlretrieve(url, str(output_path))
         except Exception as e:
             logger.error(f"Failed to download file from {url}: {e}")

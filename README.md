@@ -32,7 +32,7 @@ The selection of the most suitable reference (housekeeping) genes for RT-qPCR / 
 
 The **nf-core/stableexpression** pipeline is ideally suited to preselecting high-confidence candidates for use as RT-qPCR / digital PCR housekeeping genes, as it integrates normalised counts from a specific set of RNA-seq / Microarray data and selects the genes displaying the highest stability under such conditions.
 
-Please read the [guidelines for selecting RT-qPCR reference gene candidates](./docs/rt_pqc_reference_genes.md) before running the pipeline for your reference gene selection.
+Please read the [guidelines for selecting RT-qPCR reference gene candidates](https://nf-co.re/stableexpression/usage/guidelines.md) before running the pipeline for your reference gene selection.
 
 ## Pipeline overview
 
@@ -53,15 +53,16 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - Fetch [Expression Atlas](https://www.ebi.ac.uk/gxa/home) dataset accessions corresponding to the provided species (and optionally keywords). This step is run by default but is optional. Set `--skip_fetch_eatlas_accessions` to skip it.
 - Fetch NBCI [GEO](https://www.ncbi.nlm.nih.gov/gds) dataset accessions corresponding to the provided species (and optionally keywords).
   This step is optional and **not** run by default. Set `--fetch_geo_accessions` to run it. ⚠️ Due to the heterogeneous formats of NCBI GEO datasets, the retrieval of expression datasets from NCBI GEO is considered **experimental**. ⚠️
+  https://nf-co.re/stableexpression/usage
 
-#### 2. Download data (see [usage](./conf/usage.md#3-provide-your-own-accessions))
+#### 2. Download data (see [usage](https://nf-co.re/stableexpression/usage#provide-your-own-accessions))
 
 - Download [Expression Atlas](https://www.ebi.ac.uk/gxa/home) data if any
 - Download NBCI [GEO](https://www.ncbi.nlm.nih.gov/gds) data if any
 
-🔌 At this stage, the datasets that have been downloaded from public databases are merged with the user datasets provided using the `--datasets` parameter. See [usage](./conf/usage.md#4-use-your-own-expression-datasets) for more information about user datasets.
+🔌 At this stage, the datasets that have been downloaded from public databases are merged with the user datasets provided using the `--datasets` parameter. See [usage](https://nf-co.re/stableexpression/usage#use-your-own-expression-datasets) for more information about user datasets.
 
-#### 3. ID Mapping (see [usage](./conf/usage.md#5-custom-gene-id-mapping--metadata))
+#### 3. ID Mapping (see [usage](https://nf-co.re/stableexpression/usage#custom-gene-id-mapping--metadata))
 
 - Gene IDs are cleaned.
 - Map gene IDS to Ensembl IDs using [`g:Profiler`](https://biit.cs.ut.ee/gprofiler/gost) to standardise gene IDs across datasets (run by default; optional).
@@ -170,7 +171,7 @@ please refer to the [usage documentation](https://nf-co.re/stableexpression/usag
 
 ## Resource allocation
 
-For setting pipeline CPU / memory usage, see [here](./docs/configuration.md).
+For setting pipeline CPU / memory usage, see [here](https://nf-co.re/stableexpression/usage/configuration.md).
 
 ## Profiles
 
@@ -184,7 +185,7 @@ For more details about the output files and reports, please refer to the
 
 ## Troubleshooting
 
-In case of issues with the pipeline, please check the [troubleshooting page](./docs/troubleshooting.md) or [report a new issue](https://github.com/nf-core/stableexpression/issues).
+In case of issues with the pipeline, please check the [troubleshooting page](https://nf-co.re/stableexpression/usage/troubleshooting.md) or [report a new issue](https://github.com/nf-core/stableexpression/issues).
 
 ## Support us
 
@@ -205,6 +206,7 @@ We thank the following people for their assistance in the development of this pi
 
 We also thank the following members of the nf-core organisation for their assistance and reviews:
 
+- Jonathan Manning
 - Simon Pearce
 - Quentin Blampey
 - Matthias Hörtenhuber

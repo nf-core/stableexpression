@@ -2,7 +2,7 @@ process EXTRACT_GENE_IDS {
 
     label 'process_low_requirements'
 
-    tag "${meta.dataset}"
+    tag "${meta.id}"
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?

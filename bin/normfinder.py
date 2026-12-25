@@ -300,7 +300,7 @@ class NormFinder:
     ) -> float:
         """Shrinkage factor gamma from the NormFinder model.
 
-        Estimated from the SQUARED residuals (as in the reference
+        Estimated from the squared residuals (as in the reference
         implementation), even though the stability value itself uses the
         unsquared |d_ig| terms.
         """

@@ -1,0 +1,16 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/environment-schema.json
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - conda-forge::python=3.14.10
+  - conda-forge::pandas==3.1.1
+  - conda-forge::polars==2.1.0
+  - conda-forge::pyarrow==26.0.1
+  - conda-forge::scipy==1.18.1
+  - conda-forge::dash==4.5.1
+  - conda-forge::dash-mantine-components==3.0.0
+  - conda-forge::dash-extensions==2.0.6
+  - conda-forge::dash-iconify==0.1.2
+  - conda-forge::dash-ag-grid==35.3.0

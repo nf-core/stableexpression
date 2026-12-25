@@ -10,7 +10,7 @@ nextflow_process {
         when {
             process {
                 """
-                input[0] = channel.fromPath( 'https://ftp.ebi.ac.uk/ensemblgenomes/pub/current/plants/gff3/solanum_tuberosum/Solanum_tuberosum.SolTub_3.0.63.chr.gff3.gz', checkIfExists: true )
+                input[0] = channel.fromPath( 'ftp://ftp.ebi.ac.uk/ensemblgenomes/pub/current/plants/gff3/solanum_tuberosum/Solanum_tuberosum.SolTub_3.0.63.chr.gff3.gz', checkIfExists: true )
                 """
             }
         }

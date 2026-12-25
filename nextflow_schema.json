@@ -301,6 +301,24 @@
                 }
             }
         },
+        "batch_correction_effect_options": {
+            "title": "Batch correction effect options [advanced users]",
+            "type": "object",
+            "fa_icon": "fas fa-chart-line",
+            "description": "Options for related correction of batch effects (MaxCombat).",
+            "properties": {
+                "maxcombat_config": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/json",
+                    "pattern": "^\\S+\\.json$",
+                    "description": "MaxCombat configuration file",
+                    "help_text": "`JSON` file containing parameters to be used by the underlying `scikit-learn` model. See https://github.com/OlivierCoen/maxcombat",
+                    "fa_icon": "fas fa-solid fa-wrench"
+                }
+            }
+        },
         "stability_scoring_options": {
             "title": "Stability scoring options",
             "type": "object",
@@ -560,6 +578,9 @@
         },
         {
             "$ref": "#/$defs/normalisation_options"
+        },
+        {
+            "$ref": "#/$defs/batch_correction_effect_options"
         },
         {
             "$ref": "#/$defs/stability_scoring_options"

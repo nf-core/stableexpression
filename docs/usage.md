@@ -4,6 +4,9 @@
 
 > _Documentation of pipeline parameters is generated automatically from the pipeline schema and can no longer be found in markdown files._
 
+> [!TIP]
+> Users may read the [guidelines for selecting RT-qPCR reference gene candidates](https://nf-co.re/stableexpression/usage/guidelines.md) before running the pipeline for their reference gene selection.
+
 ## Basic run
 
 This pipeline fetches Expression Atlas and GEO accessions for the provided species and downloads the corresponding data.
@@ -175,7 +178,7 @@ nextflow run nf-core/stableexpression \
 > [!TIP]
 > You can check whether your gene IDs can be mapped using the [g:Profiler server](https://biit.cs.ut.ee/gprofiler/convert).
 
-### Custom gene ID mapping / metadata
+## Custom gene ID mapping / metadata
 
 Users can provide their own gene ID mapping and/or gene metadata using the '--gene_id_mapping' and '--gene_metadata' parameters, respectively. The gene ID mapping file maps gene IDs in the count table(s) (local or downloaded) to more generic IDs, which are used as a basis for subsequent steps. The gene metadata file provides supplementary details about the genes, such as their common name and description.
 
@@ -210,7 +213,7 @@ ENSG1234567890,Gene A,Description of gene A
 OTHERmappedgeneID,My OTHER Gene,Another description
 ```
 
-### RNA-seq count normalisation
+## RNA-seq count normalisation
 
 By default, raw RNA-seq counts are normalised using [GeTMM](https://link.springer.com/article/10.1186/s12859-018-2246-7), which requires the knowledge of gene length. To achieve this, the pipeline first downloads the public genome annotation that best aligns with the gene IDs present in the datasets. It then computes the length of the longest transcript for each gene. If the species of interest does not have a public annotation or if you encounter network issues, you can provide your own genome annotation or a file associating gene IDs with gene lengths directly using the `--gff` (local), `--gff_url` (remote URL) and `--gene_length` parameters, respectively.
 
@@ -233,7 +236,7 @@ ENSG1234567890,1000
 OTHERmappedgeneID,2000
 ```
 
-### More advanced scenarios
+## More advanced scenarios
 
 For advanced scenarios, you can see the list of available parameters in the [parameter documentation](https://nf-co.re/stableexpression/parameters).
 
@@ -262,7 +265,7 @@ Pipeline settings can be provided in a `yaml` or `json` file via `-params-file <
 The above pipeline run specified with a params file in yaml format:
 
 ```bash
-nextflow run -r dev nf-core/stableexpression -profile docker -params-file params.yaml
+nextflow run nf-core/stableexpression -profile docker -params-file params.yaml
 ```
 
 with:

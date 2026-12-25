@@ -20,13 +20,11 @@ workflow ID_MAPPING {
     skip_cleaning_gene_ids
     custom_gene_id_mapping
     custom_gene_metadata
-    outdir
 
     main:
 
     ch_gene_id_mapping      = channel.empty()
     ch_gene_metadata        = channel.empty()
-
 
     // -----------------------------------------------------------------
     // IN CASE OF ID MAPPING, CLEANING GENE IDS BEFOREHAND
@@ -62,7 +60,6 @@ workflow ID_MAPPING {
                                 .collectFile(
                                     name: 'unique_gene_ids.txt',
                                     newLine: true,
-                                    storeDir: "${outdir}/id_mapping/",
                                     sort: true
                                 )
 
@@ -102,7 +99,6 @@ workflow ID_MAPPING {
                                 .collectFile(
                                     name: 'valid_gene_ids.txt',
                                     newLine: true,
-                                    storeDir: "${outdir}/id_mapping/",
                                     sort: true
                                 )
 
@@ -124,7 +120,6 @@ workflow ID_MAPPING {
                                         name: 'global_gene_id_mapping.csv',
                                         seed: "original_gene_id,gene_id",
                                         newLine: true,
-                                        storeDir: "${outdir}/id_mapping/",
                                         sort: true
                                     ) {
                                         item -> "${item["original_gene_id"]},${item["gene_id"]}"
@@ -142,7 +137,6 @@ workflow ID_MAPPING {
                                     name: 'global_gene_metadata.csv',
                                     seed: "gene_id,name,description",
                                     newLine: true,
-                                    storeDir: "${outdir}/id_mapping/",
                                     sort: true
                                 ) {
                                     item -> "${item["gene_id"]},${item["name"]},${item["description"]}"

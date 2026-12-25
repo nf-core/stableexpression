@@ -3,6 +3,7 @@ nextflow_process {
     name "Test Process NORMALISATION_EDGER_LOG2"
     script "modules/local/normalisation/edger_log2/main.nf"
     process "NORMALISATION_EDGER_LOG2"
+    tag "edger_log2"
 
 
     test("RPK") {
@@ -12,8 +13,8 @@ nextflow_process {
             process {
                 """
                 input[0] = [
-                    [ dataset: "accession" ],
-                    file('$projectDir/tests/test_data/modules/normalisation/base/rpk.parquet')
+                    [ id: "accession" ],
+                    file('https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/normalisation/base/rpk.parquet')
                 ]
                 """
             }
@@ -35,8 +36,8 @@ nextflow_process {
             process {
                 """
                 input[0] = [
-                    [ dataset: "test" ],
-                    file('$projectDir/tests/test_data/modules/normalisation/base/counts.parquet')
+                    [ id: "test" ],
+                    file('https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/normalisation/base/counts.parquet')
                 ]
                 """
             }
@@ -58,8 +59,8 @@ nextflow_process {
             process {
                 """
                 input[0] = [
-                    [ dataset: "test"],
-                    file('$projectDir/tests/test_data/modules/normalisation/many_zeros/counts.parquet')
+                    [ id: "test"],
+                    file('https://raw.githubusercontent.com/nf-core/test-datasets/stableexpression/test_data/modules/normalisation/many_zeros/counts.parquet')
                 ]
                 """
             }
